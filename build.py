@@ -188,7 +188,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
 @media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static;order:2;margin-top:48px}.toc-box{display:none}.nav nav{display:none}}
 @media (max-width:600px){body{font-size:16px}.end-cta{padding:30px 22px;border-radius:22px}.end-cta .btn{flex:1 1 100%}.author{grid-template-columns:56px 1fr;padding:18px}.author img{width:56px;height:56px}}
 .masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,320px);align-items:end;gap:32px;padding:24px 0 34px;border-bottom:1px solid var(--ink);margin-bottom:32px}
-.masthead h1,.feature h2,.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600}
+.masthead h1,.feature h2{font-weight:800}
 .masthead h1{font-size:clamp(56px,9vw,112px);line-height:.93;letter-spacing:-.065em;margin:14px 0 0}
 .masthead>p{color:var(--ink2);line-height:1.55;padding-bottom:4px;max-width:34ch}
 .edition{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px;margin-bottom:88px}
@@ -247,7 +247,7 @@ def page(title, desc, url, body, schema, og_type='website', active='', image=DEF
 <link rel="alternate" type="application/rss+xml" title="Blog da Rodry Studio" href="{BLOG}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
