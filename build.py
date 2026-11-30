@@ -8,6 +8,10 @@ description: Resumo de 150 a 160 caracteres para o Google
 slug: url-do-artigo
 date: 2026-11-30
 tags: identidade visual, branding
+cover: https://images.example.com/capa.jpg
+cover_alt: Descrição da foto de capa
+cover_credit: Nome de quem fotografou
+cover_source: https://example.com/pagina-da-foto
 faq: Pergunta 1? | Resposta 1 || Pergunta 2? | Resposta 2
 ---
 Sem dependências externas: rode `python3 build.py`.
@@ -15,11 +19,14 @@ Sem dependências externas: rode `python3 build.py`.
 import html, json, re, shutil
 from datetime import date
 from pathlib import Path
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).parent
 POSTS, OUT = ROOT / 'posts', ROOT / 'site'
 BASE = 'https://rodrystudio.com.br'
 BLOG = BASE + '/blog/'
+AUTHOR_PHOTO = '/img/laercio-hd.jpg'
+DEFAULT_SHARE_IMAGE = BASE + '/img/og-rodry.jpg'
 WA = 'https://wa.me/5584996358039?text=' + 'Ol%C3%A1%2C%20La%C3%A9rcio!%20Vim%20pelo%20blog%20e%20quero%20conversar%20sobre%20a%20minha%20marca.'
 MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro']
 
@@ -98,6 +105,10 @@ def parse(path):
             raise SystemExit(f'{path.name}: falta "{k}" no frontmatter')
     meta['tags'] = [t.strip() for t in meta.get('tags', '').split(',') if t.strip()]
     meta['faq'] = [tuple(x.strip() for x in p.split('|', 1)) for p in meta.get('faq', '').split('||') if '|' in p]
+    for key in ('cover', 'cover_source'):
+        url = urlsplit(meta.get(key, ''))
+        if url.scheme != 'https' or not url.hostname:
+            meta.pop(key, None)
     meta['body'] = m.group(2).strip()
     meta['words'] = len(re.findall(r'\w+', meta['body']))
     return meta
@@ -176,12 +187,45 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
 .float svg{width:28px;height:28px;fill:#fff}
 @media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static;order:2;margin-top:48px}.toc-box{display:none}.nav nav{display:none}}
 @media (max-width:600px){body{font-size:16px}.end-cta{padding:30px 22px;border-radius:22px}.end-cta .btn{flex:1 1 100%}.author{grid-template-columns:56px 1fr;padding:18px}.author img{width:56px;height:56px}}
+.masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,320px);align-items:end;gap:32px;padding:24px 0 34px;border-bottom:1px solid var(--ink);margin-bottom:32px}
+.masthead h1,.feature h2,.hero h1{font-family:"Newsreader",Georgia,serif;font-weight:600}
+.masthead h1{font-size:clamp(56px,9vw,112px);line-height:.93;letter-spacing:-.065em;margin:14px 0 0}
+.masthead>p{color:var(--ink2);line-height:1.55;padding-bottom:4px;max-width:34ch}
+.edition{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px;margin-bottom:88px}
+.feature{display:grid;align-content:start;gap:18px;text-decoration:none;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.feature .copy{display:grid;gap:9px;max-width:62ch;padding:2px 4px}
+.feature h2{font-size:clamp(34px,4.2vw,59px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
+.feature p{color:var(--ink2);line-height:1.56}
+.feature small{color:var(--muted);font-size:13px}
+.feature:hover h2,.edition .card:hover h3{color:var(--blue)}
+.edition-side{display:grid;align-content:start;gap:18px;min-width:0}
+.edition-side h2{font-size:12px;text-transform:uppercase;letter-spacing:.18em;line-height:1.4;padding-block:5px 9px;border-bottom:1px solid var(--line)}
+.edition-side .card{display:grid;grid-template-columns:minmax(86px,34%) 1fr;gap:14px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 18px}
+.edition-side .card.text-only{grid-template-columns:1fr}
+.edition-side .card:hover{transform:none}
+.edition-side .card h3{font-size:clamp(17px,2vw,23px)}
+.edition-side .card p{font-size:14px}
+.card .copy{display:grid;gap:8px}
+.card .tag{justify-self:start}
+.feature img,.card .cover-image,.article-cover img{width:100%;height:auto;display:block;object-fit:cover;background:var(--soft)}
+.feature img{aspect-ratio:16/10;border-radius:4px}
+.card .cover-image{aspect-ratio:16/10;border-radius:4px}
+.edition-side .cover-image{aspect-ratio:1/1}
+.article-cover{margin:34px 0 0}
+.article-cover img{aspect-ratio:2/1;border-radius:4px}
+.article-cover figcaption{font-size:12px;color:var(--ink2);margin-top:8px;text-align:right}
+.article-cover a{text-underline-offset:3px}
+.hero h1{font-size:clamp(42px,6.4vw,84px);line-height:.99;max-width:20ch}
+.post{font-size:clamp(17px,1.7vw,19px);line-height:1.8}
+.post .related .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+@media (max-width:800px){.masthead{grid-template-columns:1fr;gap:14px}.edition{grid-template-columns:1fr;gap:26px}.edition-side .card{grid-template-columns:minmax(100px,27%) 1fr}.article-cover img{aspect-ratio:16/10}}
+@media (max-width:440px){.edition-side .card{grid-template-columns:92px 1fr}.masthead{padding-top:14px}.edition-side .card p{display:none}}
 """
 
 WA_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg>'
 
 
-def page(title, desc, url, body, schema, og_type='website', active=''):
+def page(title, desc, url, body, schema, og_type='website', active='', image=DEFAULT_SHARE_IMAGE):
     return f'''<!doctype html>
 <html lang="pt-BR">
 <head>
@@ -197,13 +241,13 @@ def page(title, desc, url, body, schema, og_type='website', active=''):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{url}">
-<meta property="og:image" content="{BASE}/img/og-rodry.jpg">
+<meta property="og:image" content="{esc(image)}">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/img/rodry-simbolo.svg" type="image/svg+xml">
 <link rel="alternate" type="application/rss+xml" title="Blog da Rodry Studio" href="{BLOG}feed.xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;family=Newsreader:opsz,wght@6..72,600&amp;display=swap" rel="stylesheet">
 <style>{CSS}</style>
 <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
 </head>
@@ -238,14 +282,41 @@ AUTHOR = {'@type': 'Person', '@id': BASE + '/#laercio', 'name': 'Laércio Rodry'
 ORG = {'@type': 'ProfessionalService', '@id': BASE + '/#estudio', 'name': 'Rodry Studio', 'url': BASE + '/', 'logo': BASE + '/img/rodry-logo.png'}
 
 
-def card(p):
+def cover_image(p, decorative=False, priority=False):
+    if not p.get('cover'):
+        return ''
+    alt = '' if decorative else p.get('cover_alt', '')
+    loading = 'fetchpriority="high"' if priority else 'loading="lazy"'
+    return f'<img class="cover-image" src="{esc(p["cover"])}" alt="{esc(alt)}" width="1440" height="900" decoding="async" {loading}>'
+
+
+def article_cover(p):
+    image = cover_image(p, priority=True)
+    if not image:
+        return ''
+    credit = p.get('cover_credit')
+    source = p.get('cover_source')
+    caption = ''
+    if credit and source:
+        caption = f'<figcaption>Foto ilustrativa: <a href="{esc(source)}">{esc(credit)}</a></figcaption>'
+    return f'<figure class="article-cover">{image}{caption}</figure>'
+
+
+def card(p, featured=False):
     tag = p['tags'][0] if p['tags'] else 'Branding'
-    return (f'<a class="card" href="/blog/{p["slug"]}/"><span class="tag">{esc(tag)}</span><h3>{esc(p["title"])}</h3>'
-            f'<p>{esc(p["description"])}</p><small>{data_br(p["date"])} · {max(1, round(p["words"] / 200))} min de leitura</small></a>')
+    css = 'feature' if featured else 'card'
+    cover = cover_image(p, decorative=True, priority=featured)
+    if not cover:
+        css += ' text-only'
+    heading = 'h2' if featured else 'h3'
+    return (f'<a class="{css}" href="/blog/{p["slug"]}/">{cover}<div class="copy">'
+            f'<span class="{"eyebrow" if featured else "tag"}">{esc(tag)}</span><{heading}>{esc(p["title"])}</{heading}>'
+            f'<p>{esc(p["description"])}</p><small>{data_br(p["date"])} · {max(1, round(p["words"] / 200))} min de leitura</small></div></a>')
 
 
 def build():
-    posts = sorted((parse(f) for f in POSTS.glob('*.md')), key=lambda p: p['date'], reverse=True)
+    posts = sorted((parse(f) for f in sorted(POSTS.glob('*.md'))),
+                   key=lambda p: p['date'], reverse=True)
     slugs = [p['slug'] for p in posts]
     if len(set(slugs)) != len(slugs):
         raise SystemExit('slug repetido')
@@ -263,19 +334,21 @@ def build():
         toc_html = ''.join(f'<a href="#{h}">{esc(t)}</a>' for h, t in toc)
         rel = [q for q in posts if q is not p and set(q['tags']) & set(p['tags'])][:3] or [q for q in posts if q is not p][:3]
         mins = max(1, round(p['words'] / 200))
+        share_image = p.get('cover', DEFAULT_SHARE_IMAGE)
         body = f'''<article class="wrap">
   <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › <a href="/blog/">Blog</a> › {esc(p["title"])}</nav>
   <div class="hero">
     <p class="eyebrow"><i>●</i>{esc(p["tags"][0] if p["tags"] else "Branding")}</p>
     <h1>{esc(p["title"])}</h1>
     <p>{esc(p["description"])}</p>
-    <div class="meta"><img src="/img/laercio.jpg" alt="Laércio Rodry"><span>Por <b>Laércio Rodry</b>, brand designer</span><span>{data_br(p["date"])}</span><span>{mins} min de leitura</span></div>
+    <div class="meta"><img src="{AUTHOR_PHOTO}" alt="" width="40" height="40" decoding="async"><span>Por <b>Laércio Rodry</b>, brand designer</span><span>{data_br(p["date"])}</span><span>{mins} min de leitura</span></div>
   </div>
+  {article_cover(p)}
   <div class="layout">
     <div class="post">
 {body_html}
 {faq_html}
-      <div class="author"><img src="/img/laercio.jpg" alt="Laércio Rodry"><div><b>Laércio Rodry</b><p>Brand designer há mais de 10 anos, formado em Administração e pós-graduado em Gestão Estratégica de Negócios (UFRN). Fundador da Rodry Studio, estúdio de branding em Campinas (SP) que atende todo o Brasil e o exterior.</p></div></div>
+      <div class="author"><img src="{AUTHOR_PHOTO}" alt="" width="72" height="72" loading="lazy" decoding="async"><div><b>Laércio Rodry</b><p>Brand designer há mais de 10 anos, formado em Administração e pós-graduado em Gestão Estratégica de Negócios (UFRN). Fundador da Rodry Studio, estúdio de branding em Campinas (SP) que atende todo o Brasil e o exterior.</p></div></div>
       <div class="end-cta"><h2>Quer saber como está a sua marca?</h2><p>Faça o diagnóstico gratuito em 3 minutos ou me chame no WhatsApp para conversar sobre o seu momento.</p><div class="row"><button type="button" class="btn btn-primary" data-diag="marca">Fazer o diagnóstico grátis</button><a class="btn btn-ghost" href="{WA}" target="_blank" rel="noopener">Conversar no WhatsApp</a></div></div>
       <section class="related"><h2>Continue lendo</h2><div class="cards">{"".join(card(q) for q in rel)}</div></section>
     </div>
@@ -288,7 +361,7 @@ def build():
         graph = [
             {'@type': 'BlogPosting', '@id': url + '#artigo', 'headline': p['title'], 'description': p['description'],
              'datePublished': p['date'], 'dateModified': p.get('updated', p['date']), 'inLanguage': 'pt-BR',
-             'mainEntityOfPage': url, 'url': url, 'image': BASE + '/img/og-rodry.jpg', 'wordCount': p['words'],
+             'mainEntityOfPage': url, 'url': url, 'image': share_image, 'wordCount': p['words'],
              'keywords': ', '.join(p['tags']), 'author': AUTHOR, 'publisher': ORG},
             {'@type': 'BreadcrumbList', 'itemListElement': [
                 {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': BASE + '/'},
@@ -300,14 +373,19 @@ def build():
                 {'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a}} for q, a in p['faq']]})
         d = OUT / p['slug']; d.mkdir()
         (d / 'index.html').write_text(page(f'{p["title"]} | Rodry Studio', p['description'], url, body,
-                                           {'@context': 'https://schema.org', '@graph': graph}, 'article', 'blog'), encoding='utf-8')
+                                           {'@context': 'https://schema.org', '@graph': graph}, 'article', 'blog', share_image), encoding='utf-8')
 
-    lista = ''.join(card(p) for p in posts)
+    featured_post = next((p for p in posts if p['date'] == posts[0]['date'] and p.get('featured') == 'true'),
+                         posts[0] if posts else None)
+    lead = card(featured_post, featured=True) if featured_post else ''
+    others = [p for p in posts if p is not featured_post]
+    lista = ('<div class="edition-side"><h2>Mais artigos</h2>' +
+             ''.join(card(p) for p in others) + '</div>') if others else ''
     body = f'''<section class="wrap">
   <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › Blog</nav>
-  <div class="hero"><p class="eyebrow"><i>●</i>Blog da Rodry Studio</p><h1>Branding na prática, sem enrolação.</h1>
-  <p>Identidade visual, rebranding e posicionamento explicados por quem cria marcas há mais de 10 anos, com casos reais de academias, studios e empresas em crescimento.</p></div>
-  <div class="list"><div class="cards">{lista}</div></div>
+  <div class="masthead"><div><p class="eyebrow"><i>●</i>Blog da Rodry Studio</p><h1>Branding na prática.</h1></div>
+  <p>Identidade visual, rebranding e posicionamento, com casos reais de academias, studios e empresas em crescimento.</p></div>
+  <div class="edition">{lead}{lista}</div>
 </section>'''
     schema = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'Blog', '@id': BLOG + '#blog', 'name': 'Blog da Rodry Studio', 'url': BLOG, 'inLanguage': 'pt-BR', 'publisher': ORG, 'author': AUTHOR,
