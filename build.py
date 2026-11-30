@@ -89,7 +89,10 @@ def parse(path):
     meta = {}
     for ln in m.group(1).splitlines():
         if ':' in ln:
-            k, v = ln.split(':', 1); meta[k.strip()] = v.strip()
+            k, v = ln.split(':', 1); v = v.strip()
+            if len(v) > 1 and v[0] == v[-1] and v[0] in '"\'':
+                v = v[1:-1]
+            meta[k.strip()] = v
     for k in ('title', 'description', 'slug', 'date'):
         if not meta.get(k):
             raise SystemExit(f'{path.name}: falta "{k}" no frontmatter')
