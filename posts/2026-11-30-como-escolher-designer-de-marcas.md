@@ -4,6 +4,10 @@ description: O que perguntar antes de contratar um designer de marcas ou de iden
 slug: como-escolher-designer-de-marcas
 date: 2026-11-30
 tags: Designer de marcas, identidade visual, branding
+cover: https://images.unsplash.com/photo-1634245482616-ea3ae51b82d5?auto=format&fit=crop&w=1440&h=900&q=78
+cover_alt: Folha quadriculada, lápis e régua em uma mesa de trabalho
+cover_credit: Kelly Sikkema · Unsplash
+cover_source: https://unsplash.com/photos/a-piece-of-paper-a-pencil-and-a-ruler-on-a-table-ZInLhWJCZTI
 faq: Qual a diferença entre designer de marcas e designer gráfico? | O designer gráfico cria peças (posts, banners, folders). O designer de marcas, ou brand designer, cria o sistema que dá origem a todas essas peças: posicionamento, logo, cores, tipografia, grafismos e regras de uso. || Preciso contratar um designer da minha cidade? | Não. Um projeto de identidade visual pode ser feito todo online, com reuniões por vídeo e conversa pelo WhatsApp. Eu atendo empresas de todo o Brasil e do exterior dessa forma. || Quanto tempo leva um projeto de identidade visual? | Em geral, de 15 a 30 dias úteis, dependendo do escopo. O prazo de cada etapa deve estar escrito na proposta antes de começar. || O que eu devo receber no final? | Os arquivos da marca em PNG, JPG, SVG, PDF e vetorial, com as versões do logo, e, no projeto completo, um manual de identidade visual com as regras de uso.
 ---
 Escolher quem vai criar a sua marca é uma das decisões que mais pesam no seu negócio, e quase ninguém sabe o que perguntar. O resultado é conhecido: um logo bonito que não conversa com o público, não aguenta ser aplicado na fachada e, em dois anos, precisa ser refeito.
