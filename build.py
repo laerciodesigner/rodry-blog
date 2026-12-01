@@ -271,7 +271,7 @@ def page(title, desc, url, body, schema, og_type='website', active='', image=DEF
   </div>
 </footer>
 <a class="float" href="{WA}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">{WA_SVG}</a>
-<script src="/diag.js?v=3" defer></script>
+<script src="/diag.js?v=4" defer></script>
 </body>
 </html>
 '''
