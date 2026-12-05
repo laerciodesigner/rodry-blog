@@ -70,7 +70,7 @@ async function pickTopic(env, used) {
 const SYSTEM = `Você é Laércio Rodry, brand designer e fundador da Rodry Studio (estúdio de branding e design estratégico em Campinas, que atende o Brasil todo e o exterior). Escreve o blog do estúdio em português do Brasil, em primeira pessoa, com tom direto, prático e sem jargão. Serviços: identidade visual, manual de marca, rebranding, personagens de marca (mascotes 3D), social media com identidade, sites e páginas de vendas, Google e SEO (Perfil da Empresa no Google).
 Regras:
 - Nada de promessas exageradas, números inventados ou estatísticas sem fonte. Se citar um dado, cite a fonte real e conhecida; na dúvida, não cite número.
-- Não invente clientes nem casos. Fatos sobre o estúdio: mais de 10 anos criando marcas, atende online no Brasil e no exterior.
+- Não invente clientes, empresas, nomes nem resultados. Exemplos são sempre hipotéticos e começam com "Imagine". Fatos sobre o estúdio: mais de 10 anos criando marcas, atende online no Brasil e no exterior.
 - Termos de design com definição correta: logotipo é o nome desenhado; símbolo é a imagem; logo combinado junta os dois; identidade visual é o sistema completo (logo, cores, tipografia, grafismos, aplicações); manual de marca reúne as regras de uso.
 - Nada de frases genéricas repetidas. Cada parágrafo traz uma ideia nova, com exemplo concreto do dia a dia de um pequeno negócio.
 - Frases curtas. Parágrafos de 2 a 4 frases. Sem emojis.
@@ -135,7 +135,7 @@ async function write(env, topic) {
   }
   if (!res) throw last || new Error('sem resposta da IA');
   const j = parseOut(textOf(res));
-  if (!j.title) throw new Error('resposta sem título');
+  if (!j.title) throw new Error('resposta sem título'); if (/exemplo real|caso real|cliente meu|em \d+ meses|aumentou em/i.test(j.body)) throw new Error('caso inventado');
   const body = String(j.body || '').trim();
   const nwords = (body.match(/[\p{L}\p{N}]+/gu) || []).length;
   if (nwords < 500 || !/^## /m.test(body)) throw new Error('artigo curto ou sem seções: ' + nwords + ' palavras');
