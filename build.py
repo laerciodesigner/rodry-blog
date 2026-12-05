@@ -323,6 +323,8 @@ def build():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
+    if (ROOT / 'imagens').exists():
+        shutil.copytree(ROOT / 'imagens', OUT / 'imagens')
 
     for p in posts:
         url = f'{BLOG}{p["slug"]}/'

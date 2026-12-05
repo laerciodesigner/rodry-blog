@@ -78,11 +78,13 @@ Regras:
 
 function prompt(topic) {
   return `Escreva um artigo de blog otimizado para o Google sobre a busca: "${topic}".
-Responda exatamente neste formato (as 4 primeiras linhas, depois uma linha só com ---, depois o artigo):
+Responda exatamente neste formato (as 6 primeiras linhas, depois uma linha só com ---, depois o artigo):
 TITULO: título com a palavra-chave, até 65 caracteres
 DESCRICAO: resumo de 140 a 160 caracteres para o Google
 TAGS: 3 a 4 tags curtas separadas por vírgula
 FAQ: pergunta 1? | resposta de 1 a 3 frases || pergunta 2? | resposta || pergunta 3? | resposta || pergunta 4? | resposta
+IMAGEM: 3 a 6 palavras em inglês para buscar uma foto realista de capa num banco gratuito (pessoas, lugares ou objetos do tema; sem texto e sem logotipos)
+ALT: descrição curta em português da foto ideal de capa
 ---
 (artigo em Markdown)
 Regras do artigo:
@@ -101,7 +103,7 @@ function parseOut(txt) {
   const head = i >= 0 ? txt.slice(0, i) : '', body = i >= 0 ? txt.slice(i).replace(/^---\s*\n/, '') : '';
   const get = k => ((head.match(new RegExp('^\\**' + k + '\\**\\s*:\\s*(.+)$', 'mi')) || [])[1] || '').replace(/^[*"\s]+|[*"\s]+$/g, '');
   const faq = get('FAQ').split('||').map(p => p.split('|')).filter(p => p.length >= 2).map(p => ({ q: p[0], a: p.slice(1).join(' ') }));
-  return { title: get('TITULO'), description: get('DESCRICAO'), tags: get('TAGS').split(',').map(t => t.trim()).filter(Boolean), faq, body };
+  return { image: get('IMAGEM'), alt: get('ALT'), title: get('TITULO'), description: get('DESCRICAO'), tags: get('TAGS').split(',').map(t => t.trim()).filter(Boolean), faq, body };
 }
 
 const clean = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
@@ -149,6 +151,8 @@ slug: ${slug}
 date: ${date}
 tags: ${(j.tags || []).map(clean).join(', ')}
 faq: ${faq}
+image_query: ${clean(j.image)}
+image_alt: ${clean(j.alt)}
 ---
 ${body}
 `;
