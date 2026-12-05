@@ -1,0 +1,43 @@
+name: Blog diário
+
+# Todo dia o Worker "Autor do blog" (Cloudflare) escolhe um tema que as pessoas buscam no Google
+# e escreve um rascunho às 06:00 (Brasília). Às 07:17 este fluxo busca o rascunho, confere,
+# publica em posts/, gera o site com build.py e envia. O servidor do rodrystudio.com.br
+# baixa a pasta site/ de hora em hora e o artigo entra em /blog/.
+
+on:
+  schedule:
+    - cron: '17 10 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: blog-diario
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    env:
+      AUTOR_URL: https://rodry-blog-autor.contato-laerciodesigner.workers.dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Buscar o rascunho do dia
+        id: rascunho
+        run: python3 scripts/publicar_rascunho.py
+      - name: Gerar o site
+        if: steps.rascunho.outputs.novo == '1'
+        run: python3 build.py
+      - name: Enviar
+        if: steps.rascunho.outputs.novo == '1'
+        run: |
+          git config user.name "Autor do blog"
+          git config user.email "actions@users.noreply.github.com"
+          git add posts site
+          git commit -m "Blog: novo artigo (${{ steps.rascunho.outputs.titulo }})"
+          git push

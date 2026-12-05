@@ -5,3 +5,14 @@ Artigos publicados em https://rodrystudio.com.br/blog/
 - `posts/*.md`: artigos com frontmatter (title, description, slug, date, tags, faq).
 - `python3 build.py`: gera o site estático em `site/`.
 - O servidor do rodrystudio.com.br baixa a pasta `site/` deste repositório de hora em hora e publica em `/blog/`.
+
+## Publicação automática (todo dia, de graça)
+
+1. **Worker `rodry-blog-autor` (Cloudflare)**, código em `worker/worker.js`. Às 06:00 (Brasília) ele escolhe sozinho um tema que as pessoas buscam no Google (sugestões do Google para buscas ligadas a marca, logo, site e Google Meu Negócio), sem repetir o que já foi publicado, e escreve o artigo com o Workers AI (plano gratuito). O rascunho fica guardado no KV `rodry-blog-rascunhos`.
+   - `/status` mostra o último rascunho e o último erro.
+   - `/rascunho` entrega o rascunho do dia.
+   - `/gerar` gera o artigo do dia na hora, se ainda não houver um.
+2. **GitHub Actions** (`.github/workflows/blog-diario.yml`). Às 07:17 busca o rascunho, confere (data, tamanho, seções, nada de HTML), salva em `posts/`, roda `build.py` e envia.
+3. O servidor do rodrystudio.com.br baixa `site/` de hora em hora, como antes.
+
+Para pausar, desative o workflow em Actions ou o gatilho Cron do Worker.
