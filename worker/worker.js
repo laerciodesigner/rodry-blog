@@ -8,7 +8,8 @@
 //   BLOG  -> KV namespace (ex.: rodry-blog-rascunhos)
 // Gatilho: Settings > Triggers > Cron "0 9 * * *" (06:00 em Brasília)
 
-const MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';
+// Modelo principal (mais forte) e reserva, os dois no plano gratuito do Workers AI.
+const MODELS = ['@cf/openai/gpt-oss-120b', '@cf/meta/llama-3.3-70b-instruct-fp8-fast'];
 const REPO = 'laerciodesigner/rodry-blog';
 
 // Sementes de busca ligadas aos serviços da Rodry Studio. O Worker roda uma por dia.
@@ -69,7 +70,9 @@ async function pickTopic(env, used) {
 const SYSTEM = `Você é Laércio Rodry, brand designer e fundador da Rodry Studio (estúdio de branding e design estratégico em Campinas, que atende o Brasil todo e o exterior). Escreve o blog do estúdio em português do Brasil, em primeira pessoa, com tom direto, prático e sem jargão. Serviços: identidade visual, manual de marca, rebranding, personagens de marca (mascotes 3D), social media com identidade, sites e páginas de vendas, Google e SEO (Perfil da Empresa no Google).
 Regras:
 - Nada de promessas exageradas, números inventados ou estatísticas sem fonte. Se citar um dado, cite a fonte real e conhecida; na dúvida, não cite número.
-- Não invente clientes nem casos.
+- Não invente clientes nem casos. Fatos sobre o estúdio: mais de 10 anos criando marcas, atende online no Brasil e no exterior.
+- Termos de design com definição correta: logotipo é o nome desenhado; símbolo é a imagem; logo combinado junta os dois; identidade visual é o sistema completo (logo, cores, tipografia, grafismos, aplicações); manual de marca reúne as regras de uso.
+- Nada de frases genéricas repetidas. Cada parágrafo traz uma ideia nova, com exemplo concreto do dia a dia de um pequeno negócio.
 - Frases curtas. Parágrafos de 2 a 4 frases. Sem emojis.
 - Responda SOMENTE no formato pedido, sem nenhum texto antes ou depois.`;
 
@@ -103,12 +106,35 @@ function parseOut(txt) {
 
 const clean = s => String(s || '').replace(/[\r\n]+/g, ' ').replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
 
+function textOf(res) {
+  if (!res) return '';
+  if (typeof res === 'string') return res;
+  if (typeof res.response === 'string') return res.response;
+  const c = res.choices && res.choices[0];
+  if (c && c.message && typeof c.message.content === 'string') return c.message.content;
+  if (typeof res.output_text === 'string') return res.output_text;
+  if (Array.isArray(res.output)) {
+    for (const o of res.output.slice().reverse()) {
+      const parts = (o.content || []).map(x => x.text || '').join('');
+      if (parts.trim()) return parts;
+    }
+  }
+  return '';
+}
+
 async function write(env, topic) {
-  const res = await env.AI.run(MODEL, {
-    messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt(topic) }],
-    max_tokens: 4096, temperature: 0.6,
-  });
-  const j = parseOut(res.response);
+  let res, last;
+  for (const model of MODELS) {
+    try {
+      res = await env.AI.run(model, {
+        messages: [{ role: 'system', content: SYSTEM }, { role: 'user', content: prompt(topic) }],
+        max_tokens: 9000, temperature: 0.6,
+      });
+      if (textOf(res).includes('---')) break;
+    } catch (e) { last = e; res = null; }
+  }
+  if (!res) throw last || new Error('sem resposta da IA');
+  const j = parseOut(textOf(res));
   if (!j.title) throw new Error('resposta sem título');
   const body = String(j.body || '').trim();
   const nwords = (body.match(/[\p{L}\p{N}]+/gu) || []).length;
@@ -161,6 +187,15 @@ export default {
       const r = JSON.parse((await env.BLOG.get('rascunho')) || 'null');
       if (r && r.date === today()) return json({ ok: true, ja_gerado: true, date: r.date, slug: r.slug });
       return json(await run(env));
+    }
+    if (url.pathname === '/teste') {
+      const k = 'teste:' + today(), n = +((await env.BLOG.get(k)) || 0);
+      if (n >= 3) return json({ ok: false, error: 'limite de testes de hoje' }, 429);
+      await env.BLOG.put(k, String(n + 1), { expirationTtl: 172800 });
+      const used = await existingPosts();
+      const topic = url.searchParams.get('tema') || await pickTopic(env, used);
+      try { const p = await write(env, topic); return new Response(p.markdown, { headers: { 'content-type': 'text/plain; charset=utf-8' } }); }
+      catch (e) { return json({ ok: false, topic, error: String(e) }, 500); }
     }
     if (url.pathname === '/status') {
       const r = JSON.parse((await env.BLOG.get('rascunho')) || 'null');
