@@ -57,6 +57,17 @@ def field(fm, k):
     return m.group(1).strip() if m else ''
 
 
+PT_EN = {'logo': 'logo design', 'logotipo': 'logo design', 'marca': 'brand', 'branding': 'branding',
+         'identidade visual': 'brand identity', 'mascote': 'mascot', 'site': 'website design',
+         'redes sociais': 'social media', 'cores': 'color palette', 'tipografia': 'typography',
+         'embalagem': 'packaging', 'empresa': 'small business', 'design': 'graphic design'}
+
+
+def fallback(tags):
+    words = [PT_EN[t.strip().lower()] for t in tags.split(',') if t.strip().lower() in PT_EN]
+    return ' '.join(words[:2]) or 'graphic designer studio'
+
+
 changed = 0
 IMGS.mkdir(exist_ok=True)
 for path in sorted(POSTS.glob('*.md')):
@@ -64,7 +75,7 @@ for path in sorted(POSTS.glob('*.md')):
     fm, body = front(md)
     if fm is None or field(fm, 'cover'):
         continue
-    q = field(fm, 'image_query')
+    q = field(fm, 'image_query') or fallback(field(fm, 'tags'))
     slug = field(fm, 'slug')
     if not q or not slug:
         continue
