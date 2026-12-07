@@ -58,6 +58,8 @@ async function pickTopic(env, used) {
     const seed = SEEDS[(day + k) % SEEDS.length];
     const sug = (await suggestions(seed)).filter(s => s.split(' ').length >= 3 && s.length <= 80);
     for (const s of sug) {
+      // Temas jurídicos ficam de fora: a IA erra fácil e o estúdio não é escritório de advocacia.
+      if (/\binpi\b|registr[oa]r? (de |da |a )?marca|\bpatente|\blei\b|jur[ií]dic/i.test(s)) continue;
       const w = words(s);
       const clash = usedWords.some(u => { let c = 0; w.forEach(x => u.has(x) && c++); return c / Math.max(1, Math.min(w.size, u.size)) >= 0.75; });
       const done = await env.BLOG.get('tema:' + slugify(s));
