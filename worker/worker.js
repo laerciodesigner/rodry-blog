@@ -178,7 +178,7 @@ async function run(env) {
 }
 
 export default {
-  async scheduled(event, env, ctx) { ctx.waitUntil(run(env)); },
+  async scheduled(event, env, ctx) { await run(env); }, // espera a escrita terminar (waitUntil corta em ~30 s)
   async fetch(req, env) {
     const url = new URL(req.url);
     const json = (o, s = 200) => new Response(JSON.stringify(o, null, 2), { status: s, headers: { 'content-type': 'application/json; charset=utf-8' } });
