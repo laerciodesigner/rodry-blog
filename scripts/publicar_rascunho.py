@@ -46,6 +46,29 @@ if len(re.findall(r'\w+', body)) < 500 or '## ' not in body:
 if re.search(r'<script|<iframe|javascript:', body, re.I):
     sys.exit('Rascunho com HTML não permitido.')
 
+# O Worker corta o slug em 70 letras, às vezes no meio da palavra ("...identidade-visu").
+# Refaz o slug a partir do título e corta sempre numa palavra inteira.
+def slug_inteiro(titulo, limite=70):
+    import unicodedata
+    s = unicodedata.normalize('NFD', titulo.lower())
+    s = ''.join(c for c in s if unicodedata.category(c) != 'Mn')
+    s = re.sub(r'[^a-z0-9]+', '-', s).strip('-')
+    if len(s) > limite:
+        s = s[:limite + 1].rsplit('-', 1)[0]
+    return s
+
+tm = re.search(r'^title: (.+)$', front, re.M)
+novo = slug_inteiro(tm.group(1)) if tm else slug
+if novo and novo != slug:
+    md = re.sub(r'^slug: .+$', f'slug: {novo}', md, count=1, flags=re.M)
+    rel = rel.replace(f'-{slug}.md', f'-{novo}.md')
+    dest = ROOT / rel
+    print('Slug ajustado:', slug, '->', novo)
+    slug = novo
+    post['slug'] = novo
+    if dest.exists() or any(p.name.endswith(f'-{slug}.md') for p in (ROOT / 'posts').glob('*.md')):
+        print('Esse artigo já foi publicado.'); sys.exit(0)
+
 dest.write_text(md, encoding='utf-8')
 print('Publicado:', rel)
 gh = os.environ.get('GITHUB_OUTPUT')
