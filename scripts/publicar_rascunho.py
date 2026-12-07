@@ -43,6 +43,10 @@ for k in ('title', 'description', 'slug', 'date'):
         sys.exit(f'Rascunho sem "{k}".')
 if len(re.findall(r'\w+', body)) < 500 or '## ' not in body:
     sys.exit('Rascunho curto demais ou sem seções.')
+# Temas jurídicos (INPI, registro, patente, lei) ficam de fora: a IA erra fácil nesses assuntos
+# e o estúdio não é escritório de advocacia. Nesses dias nada é publicado.
+if re.search(r'\binpi\b|registr[oa]r? (de |da |a )?marca|\bpatente|\blei\b|jur[ií]dic', post.get('topic', '') + ' ' + front, re.I):
+    print('Tema jurídico, não publicado:', post.get('topic')); sys.exit(0)
 if re.search(r'<script|<iframe|javascript:', body, re.I):
     sys.exit('Rascunho com HTML não permitido.')
 
