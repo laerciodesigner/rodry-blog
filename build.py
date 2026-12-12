@@ -63,6 +63,11 @@ def md(text):
         line = raw.rstrip()
         if not line.strip():
             flush(); continue
+        if re.match(r'^<!--.*-->$', line.strip()):
+            continue
+        m = re.match(r'^!\[(.*?)\]\((https://[^)\s]+)\)$', line.strip())
+        if m:
+            flush(); out.append(f'<figure><img src="{esc(m.group(2))}" alt="{esc(m.group(1))}" loading="lazy"></figure>'); continue
         m = re.match(r'^(#{2,3})\s+(.*)', line)
         if m:
             flush()
@@ -158,6 +163,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdro
 .post ul,.post ol{margin:0 0 22px;padding-left:22px;color:#2a2a2e}.post li{margin:6px 0}
 .post a{color:var(--blue);text-underline-offset:3px}
 .post blockquote{margin:28px 0;padding:22px 26px;background:var(--soft);border-radius:18px;font-size:19px;font-weight:600;letter-spacing:-.01em}.post blockquote p{margin:0;color:var(--ink)}
+.post figure{margin:28px 0}.post figure img{width:100%;height:auto;border-radius:4px}
 .post code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.9em}
 .faq{margin-top:56px}.faq h2{margin-top:0}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
