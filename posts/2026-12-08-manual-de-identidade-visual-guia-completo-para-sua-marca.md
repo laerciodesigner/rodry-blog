@@ -5,7 +5,12 @@ slug: manual-de-identidade-visual-guia-completo-para-sua-marca
 date: 2026-12-08
 tags: identidade visual, manual de marca, branding, design
 faq: O que é um manual de identidade visual? | É o documento que reúne as regras de uso da identidade visual da marca, como cores, tipografia e aplicação do logo. || Para que serve? | Garante consistência e reconhecimento em todos os pontos de contato da marca. || Preciso de um manual se já tenho logo? | Sim, porque o logo sozinho não define como a marca deve ser apresentada em diferentes meios. || Como começar a criar? | Defina os elementos básicos, documente as regras e teste as aplicações em materiais reais.
+cover: https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&fit=crop&w=1440&h=900&q=78
+cover_alt: Mão com caneta digital sobre um tablet com esboços de layout
+cover_credit: Alvaro Reyes · Unsplash
+cover_source: https://unsplash.com/photos/KxVlKiqQObU
 ---
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Alvaro Reyes; Kelly Sikkema -->
 Um manual de identidade visual (MIV) é o documento que consolida todas as diretrizes de como a marca deve se apresentar visualmente. Ele inclui o logotipo, as cores, tipografias, espaçamentos, padrões gráficos e exemplos de aplicação em diferentes suportes.  
 
 Ter um MIV bem estruturado evita que a marca perca coerência ao ser usada por diferentes pessoas, agências ou parceiros. Ele funciona como um contrato visual que garante que cada ponto de contato – seja um cartão de visita, um post nas redes sociais ou um site – siga a mesma linguagem.
@@ -29,6 +34,8 @@ Imagine que você tem uma padaria artesanal em Campinas. Você cria um logotipo 
 Um MIV evita esse risco ao estabelecer regras claras. Quando um novo fornecedor de sacolas precisa imprimir, ele tem acesso ao documento e produz exatamente o que a marca espera. Isso reduz retrabalhos, economiza tempo e protege a reputação.  
 
 Além da consistência, o manual facilita a expansão. Se a padaria abrir uma franquia em outra cidade, o franqueado pode seguir o mesmo guia e manter a identidade intacta, sem precisar consultar o designer a cada detalhe.
+
+![Mão com caneta desenhando a estrutura de uma página em papel](https://images.unsplash.com/photo-1581291518633-83b4ebd1d83e?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Componentes essenciais de um manual de identidade visual  
 

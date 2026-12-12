@@ -7,7 +7,12 @@ image_query: designer sketching logo on paper
 image_alt: Designer desenhando esboços de logo no papel
 tags: logo, empresa, identidade visual, branding
 faq: O que é um logo? | Um logo é um símbolo ou marca que representa uma empresa ou organização, podendo ser uma palavra, frase ou imagem. || Quais são os tipos de logo? | Os mais comuns são o logotipo (só o nome desenhado), o símbolo (só a imagem), o logo combinado (símbolo e nome juntos) e o monograma (as iniciais). || Qual é a importância de um logo? | Um logo é fundamental para a identidade visual de uma empresa, pois ajuda a criar uma imagem única e reconhecível. || Como criar um logo? | Para criar um logo, é importante entender a marca e o público-alvo, além de considerar a simplicidade, escalabilidade e originalidade.
+cover: https://images.unsplash.com/photo-1498075702571-ecb018f3752d?auto=format&fit=crop&w=1440&h=900&q=78
+cover_alt: Mão desenhando letras em papel vegetal com lapiseira
+cover_credit: Kelly Sikkema · Unsplash
+cover_source: https://unsplash.com/photos/o2TRWThve_I
 ---
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Kelly Sikkema; Med Badr Chemmaoui -->
 Um logo para empresa é um elemento fundamental para a identidade visual de qualquer organização. Ele é o primeiro ponto de contato entre a empresa e o público, e pode influenciar a percepção que as pessoas têm da marca. Um logo bem projetado pode transmitir a personalidade e os valores da empresa, além de criar uma imagem única e reconhecível. É importante lembrar que um logo não é apenas um símbolo ou imagem, mas sim uma representação da marca como um todo.
 
 A criação de um logo para empresa requer uma abordagem cuidadosa e estratégica. É necessário entender a marca e o público-alvo, além de considerar a simplicidade, escalabilidade e originalidade. Um logo que é simples demais pode não ser memorável, enquanto um logo que é muito complexo pode ser difícil de reconhecer. Além disso, é fundamental garantir que o logo seja escalável, ou seja, que ele possa ser utilizado em diferentes tamanhos e formatos sem perder a qualidade.
@@ -25,6 +30,8 @@ Os nomes variam, mas no dia a dia você vai encontrar quatro formatos:
 - **Monograma**: as iniciais do nome trabalhadas como um desenho.
 
 Uma boa marca costuma ter mais de uma versão (horizontal, vertical e só o símbolo) para caber em qualquer lugar, do perfil do Instagram à fachada.
+
+![Caderno aberto com esboços e uma caneta sobre as páginas](https://images.unsplash.com/photo-1523726491678-bf852e717f6a?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## O Processo de Criação de um Logo
 O processo de criação de um logo envolve várias etapas, incluindo a pesquisa, o desenvolvimento de conceitos, a criação de protótipos e a revisão e aperfeiçoamento. A pesquisa é a primeira etapa do processo, e envolve a coleta de informações sobre a marca e o público-alvo. É importante entender a história da empresa, os valores e a personalidade, além de considerar a competição e o mercado.
