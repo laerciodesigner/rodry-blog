@@ -4,6 +4,9 @@ Artigos publicados em https://rodrystudio.com.br/blog/
 
 - `posts/*.md`: artigos com frontmatter (title, description, slug, date, tags, faq).
 - `python3 build.py`: gera o site estático em `site/`.
+  - A primeira tag de cada post é a categoria principal; cada categoria vira `/blog/categoria/<slug>/` (textos e ordem das categorias ficam no topo do `build.py`).
+  - Também gera a busca estática (`/blog/search.json` + `/blog/blog.js`, com a página `/blog/busca/` como alternativa sem JavaScript), sitemap, feed e llms.txt.
+  - Post sem `cover` usa um fundo neutro no lugar da foto.
 - O servidor do rodrystudio.com.br baixa a pasta `site/` deste repositório de hora em hora e publica em `/blog/`.
 
 ## Publicação automática (todo dia, de graça)

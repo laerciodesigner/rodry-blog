@@ -27,108 +27,247 @@ html{-webkit-text-size-adjust:100%}
 body{background:#fff;color:var(--ink);font:400 17px/1.7 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
-.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
-header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
+button{font-family:inherit}
+.wrap{width:min(1280px,100% - 48px);margin-inline:auto}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.88);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--line)}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:72px}
 .nav nav{display:flex;gap:26px;font-size:14px;font-weight:600}
 .nav nav a{text-decoration:none;color:var(--ink2)}.nav nav a:hover,.nav nav a[aria-current]{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;font-weight:700;font-size:15px;line-height:1.2;text-decoration:none;border:0;cursor:pointer;font-family:inherit;transition:transform .2s,background .2s,color .2s}
 .btn-primary{background:var(--blue);color:#fff}.btn-primary:hover{transform:translateY(-1px);background:#0d00b0}
 .btn-ghost{border:1.5px solid var(--ink);background:#fff;color:var(--ink)}.btn-ghost:hover{background:var(--ink);color:#fff}
 .nav .btn{padding:10px 18px;font-size:14px}
 .eyebrow{font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
 .eyebrow i{font-style:normal;color:var(--blue);margin-right:10px}
-.crumbs{font-size:13px;color:var(--muted);margin:36px 0 18px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
-.hero h1{font-size:clamp(36px,5.4vw,64px);line-height:1.04;letter-spacing:-.045em;font-weight:800;max-width:18ch;margin:14px 0 18px;text-wrap:balance}
-.hero p{font-size:clamp(17px,1.6vw,20px);color:var(--ink2);max-width:58ch}
-.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:24px 0 0;font-size:14px;color:var(--muted)}
+.eyebrow a{text-decoration:none}.eyebrow a:hover{color:var(--ink)}
+.crumbs{font-size:13px;color:var(--muted);margin:32px 0 18px}.crumbs a{text-decoration:none}.crumbs a:hover{color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* mídia dos cards: foto ou fundo neutro (posts sem cover) */
+.media{position:relative;aspect-ratio:16/10;overflow:hidden;border-radius:4px;background:var(--soft)}
+.media img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.ph{background:linear-gradient(135deg,#f5f5f2 0%,#ecebe5 100%);display:flex;align-items:flex-end;padding:7% 7%}
+.ph::before{content:'';position:absolute;top:7%;left:7%;width:10px;height:10px;border-radius:50%;background:var(--blue)}
+.ph span{font-weight:800;font-size:clamp(20px,2.6vw,34px);line-height:1;letter-spacing:-.045em;color:rgba(11,11,12,.16)}
+
+/* cards */
+.card{min-width:0}
+.card>a{display:grid;gap:16px;text-decoration:none;height:100%;align-content:start}
+.card .copy{display:grid;gap:8px;align-content:start}
+.tag{justify-self:start;font-size:12px;font-weight:700;padding:5px 11px;border-radius:999px;background:#e9eeff;color:var(--blue);line-height:1.4}
+.card h3{font-size:20px;line-height:1.22;letter-spacing:-.025em;font-weight:800;transition:color .2s;text-wrap:pretty}
+.card p{font-size:15px;color:var(--ink2);line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.when{font-size:13px;color:var(--muted)}
+.card>a:hover h3,.feature>a:hover h2{color:var(--blue)}
+.card>a:hover .media img,.feature>a:hover .media img{transform:scale(1.03)}
+.grid{display:grid;gap:40px 28px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* topo do blog */
+.masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,420px);align-items:end;gap:40px;padding:8px 0 36px;border-bottom:1px solid var(--ink)}
+.masthead h1{font-size:clamp(54px,8.6vw,118px);line-height:.92;letter-spacing:-.065em;font-weight:800;margin:16px 0 0}
+.masthead .intro{display:grid;gap:18px;padding-bottom:6px}
+.masthead .intro p{color:var(--ink2);line-height:1.55}
+.search{display:flex;align-items:center;gap:6px;border:1.5px solid var(--ink);border-radius:999px;padding:5px 5px 5px 20px;background:#fff;transition:box-shadow .2s}
+.search:focus-within{box-shadow:0 0 0 4px rgba(17,0,221,.12);border-color:var(--blue)}
+.search svg{width:18px;height:18px;flex:none;stroke:var(--muted)}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;font:500 16px/1.4 inherit;font-family:inherit;color:var(--ink);padding:9px 4px}
+.search input::-webkit-search-cancel-button{cursor:pointer}
+.search .btn{padding:11px 20px;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:22px 0;border-bottom:1px solid var(--line)}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1px solid var(--line);border-radius:999px;font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s,background .2s}
+.chip small{font-size:12px;color:var(--muted);font-weight:600}
+.chip:hover{border-color:var(--ink);color:var(--ink)}
+.chip[aria-current]{background:var(--ink);border-color:var(--ink);color:#fff}.chip[aria-current] small{color:#b9b9bf}
+
+/* destaques */
+.highlights{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:40px;margin:44px 0 0}
+.feature>a{display:grid;gap:22px;text-decoration:none}
+.feature .copy{display:grid;gap:12px;max-width:62ch}
+.feature h2{font-size:clamp(30px,3.6vw,52px);line-height:1.02;letter-spacing:-.045em;font-weight:800;text-wrap:balance;transition:color .2s}
+.feature p{color:var(--ink2);font-size:18px;line-height:1.55}
+.hl-side{display:grid;gap:32px;align-content:start}
+.hl-side .card h3{font-size:22px}
+.hl-side .card+.card{padding-top:32px;border-top:1px solid var(--line)}
+
+/* faixas por categoria */
+.band{margin-top:96px}
+.band-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:16px;margin-bottom:28px;border-bottom:1px solid var(--ink)}
+.band-head h2{font-size:clamp(26px,3vw,38px);line-height:1.05;letter-spacing:-.04em;font-weight:800}
+.band-head p{font-size:15px;color:var(--ink2);margin-top:6px;max-width:60ch;line-height:1.5}
+.more{flex:none;font-size:14px;font-weight:700;color:var(--blue);text-decoration:none;white-space:nowrap}
+.more:hover{text-decoration:underline;text-underline-offset:4px}
+
+/* últimos artigos + barra lateral */
+.latest{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:64px;align-items:start}.latest>*{min-width:0}
+.sidebar{display:grid;gap:20px;position:sticky;top:96px}
+.box{border:1px solid var(--line);border-radius:20px;padding:24px}
+.box-title{display:block;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.about .who{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.about img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none}
+.about b{display:block;font-size:17px;line-height:1.3}.about .who span{font-size:14px;color:var(--muted)}
+.about p{font-size:14px;line-height:1.6;color:var(--ink2);margin-bottom:12px}
+.about a.more{font-size:14px}
+.cat-list{list-style:none;padding:0;display:grid}
+.cat-list a{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:600;text-decoration:none;color:var(--ink2)}
+.cat-list li:last-child a{border-bottom:0}
+.cat-list a:hover{color:var(--blue)}.cat-list small{color:var(--muted);font-size:13px;font-weight:600}
+.start{list-style:none;padding:0;counter-reset:s;display:grid;gap:14px}
+.start li{counter-increment:s;display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:start}
+.start li::before{content:counter(s,decimal-leading-zero);font-size:13px;font-weight:800;color:var(--blue);padding-top:3px}
+.start a{font-size:15px;font-weight:700;line-height:1.35;text-decoration:none;letter-spacing:-.01em}
+.start a:hover{color:var(--blue)}
+.dark{background:var(--ink);color:#fff;border-radius:20px;padding:26px}
+.dark strong{display:block;font-size:20px;line-height:1.2;letter-spacing:-.025em}
+.dark p{font-size:15px;line-height:1.5;color:#c9c9d1;margin:8px 0 18px}
+.dark .btn{width:100%}
+.dark .btn+.btn{margin-top:10px}
+.dark .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.4)}.dark .btn-ghost:hover{background:#fff;color:var(--ink)}
+.all-link{margin-top:40px}
+.page-end{height:110px}
+
+/* busca */
+.results{margin-top:40px}
+.results[hidden],[data-hide-on-search][hidden]{display:none}
+.results-head{font-size:15px;color:var(--ink2);margin-bottom:24px}
+.results-head b{color:var(--ink)}
+.empty{padding:40px;border:1px dashed var(--line);border-radius:20px;text-align:center;color:var(--ink2)}
+.empty .chips{justify-content:center;border:0;padding-bottom:0}
+
+/* páginas de categoria e busca */
+.cat-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:40px;align-items:end;padding:8px 0 32px;border-bottom:1px solid var(--ink)}
+.cat-head h1{font-size:clamp(44px,7vw,96px);line-height:.95;letter-spacing:-.06em;font-weight:800;margin:14px 0 0;text-wrap:balance}
+.cat-head .intro{display:grid;gap:12px;padding-bottom:6px}
+.cat-head .intro p{color:var(--ink2);line-height:1.55}
+.cat-head .count{font-size:14px;color:var(--muted);font-weight:600}
+.sub-h{font-size:22px;letter-spacing:-.03em;font-weight:800;margin:0 0 24px}
+.cta-band{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;margin-top:96px;background:var(--blue);color:#fff;border-radius:28px;padding:44px 48px}
+.cta-band h2{font-size:clamp(26px,3vw,38px);letter-spacing:-.04em;line-height:1.08}
+.cta-band p{color:#dfe5ff;margin-top:10px;max-width:56ch}
+.cta-band .row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-band .btn-primary{background:#fff;color:var(--blue)}.cta-band .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.cta-band .btn-ghost:hover{background:#fff;color:var(--blue)}
+
+/* artigo */
+.progress{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:var(--blue);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.art-head{max-width:980px}
+.art-head h1{font-size:clamp(38px,5.8vw,80px);line-height:1;letter-spacing:-.05em;font-weight:800;margin:16px 0 20px;text-wrap:balance}
+.art-head .lede{font-size:clamp(18px,1.7vw,21px);line-height:1.55;color:var(--ink2);max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:26px 0 0;font-size:14px;color:var(--muted)}
 .meta img{width:40px;height:40px;border-radius:50%;object-fit:cover}
 .meta b{color:var(--ink)}
-.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;margin:48px auto 96px}
-.toc{position:sticky;top:100px;align-self:start;display:grid;gap:18px}
-.toc-box{border:1px solid var(--line);border-radius:20px;padding:20px}
-.toc-box b{display:block;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-.toc-box a{display:block;font-size:14px;line-height:1.4;color:var(--ink2);text-decoration:none;padding:6px 0}.toc-box a:hover{color:var(--blue)}
-.side-cta{background:var(--ink);color:#fff;border-radius:20px;padding:22px}
-.side-cta p{font-size:15px;line-height:1.5;color:#c9c9d1;margin:6px 0 16px}.side-cta strong{font-size:18px;letter-spacing:-.02em}
-.side-cta .btn{width:100%}
-.post{max-width:720px}
+.share{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.share>span{font-size:13px;font-weight:700;color:var(--muted);margin-right:4px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:#fff;font-size:13px;font-weight:700;color:var(--ink2);text-decoration:none;cursor:pointer;transition:border-color .2s,color .2s}
+.sbtn svg{width:16px;height:16px;fill:currentColor;flex:none}
+.sbtn:hover{border-color:var(--ink);color:var(--ink)}
+.post .sbtn{color:var(--ink2);text-decoration:none}.post .sbtn:hover{color:var(--ink)}.sbtn.ok,.post .sbtn.ok{border-color:var(--blue);color:var(--blue)}
+.art-head .share{margin-top:22px}
+.article-cover{margin:40px 0 0}
+.article-cover .media{aspect-ratio:2/1}
+.article-cover .ph{aspect-ratio:4/1}
+.article-cover figcaption{font-size:12px;color:var(--ink2);margin-top:8px;text-align:right}
+.article-cover a{text-underline-offset:3px}
+.art-layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:96px;margin:56px 0 0;align-items:start}
+.art-aside{position:sticky;top:96px;display:grid;gap:18px;max-height:calc(100vh - 120px);overflow:auto;scrollbar-width:thin}
+.toc-box{border:1px solid var(--line);border-radius:20px;padding:20px 20px 14px}
+.toc-box ol,.toc-m ol{list-style:none;padding:0;margin:0;counter-reset:t}
+.toc-box li,.toc-m li{counter-increment:t}
+.toc-box a,.toc-m a{display:grid;grid-template-columns:26px 1fr;font-size:14px;line-height:1.4;color:var(--ink2);text-decoration:none;padding:7px 0;transition:color .2s}
+.toc-box a::before,.toc-m a::before{content:counter(t,decimal-leading-zero);font-size:11px;font-weight:800;color:var(--muted);padding-top:2px}
+.toc-box a:hover,.toc-m a:hover{color:var(--blue)}
+.toc-box a.on{color:var(--ink);font-weight:700}.toc-box a.on::before{color:var(--blue)}
+.toc-m{display:none;border:1px solid var(--line);border-radius:18px;margin:0 0 32px}
+.toc-m summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;font-weight:700;font-size:15px}
+.toc-m summary::-webkit-details-marker{display:none}
+.toc-m summary::after{content:'+';color:var(--blue);font-size:22px;line-height:1}
+.toc-m[open] summary::after{content:'–'}
+.toc-m summary small{font-weight:600;color:var(--muted);font-size:13px;margin-left:auto}
+.toc-m ol{padding:0 20px 12px}
+.post{max-width:740px;font-size:clamp(17px,1.7vw,19px);line-height:1.8}
 .post h2{font-size:clamp(26px,3vw,34px);line-height:1.15;letter-spacing:-.035em;font-weight:800;margin:52px 0 14px;scroll-margin-top:96px}
-.post h3{font-size:21px;letter-spacing:-.02em;font-weight:800;margin:32px 0 8px}
+.post h3{font-size:21px;line-height:1.3;letter-spacing:-.02em;font-weight:800;margin:32px 0 8px;scroll-margin-top:96px}
 .post p{margin:0 0 18px;color:#2a2a2e}
 .post ul,.post ol{margin:0 0 22px;padding-left:22px;color:#2a2a2e}.post li{margin:6px 0}
 .post a{color:var(--blue);text-underline-offset:3px}
-.post blockquote{margin:28px 0;padding:22px 26px;background:var(--soft);border-radius:18px;font-size:19px;font-weight:600;letter-spacing:-.01em}.post blockquote p{margin:0;color:var(--ink)}
-.post figure{margin:28px 0}.post figure img{width:100%;height:auto;border-radius:4px}
+.post blockquote{margin:28px 0;padding:22px 26px;background:var(--soft);border-radius:18px;font-size:19px;font-weight:600;letter-spacing:-.01em;line-height:1.55}.post blockquote p{margin:0;color:var(--ink)}
+.post figure{margin:32px 0}.post figure img{width:100%;height:auto;border-radius:4px;background:var(--soft)}
 .post code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:.9em}
-.faq{margin-top:56px}.faq h2{margin-top:0}
+.post>:first-child{margin-top:0}
+.inline-cta{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin:44px 0;padding:30px 32px;background:var(--soft);border-radius:24px;border-left:4px solid var(--blue);font-size:16px;line-height:1.55}
+.post .inline-cta strong{display:block;font-size:22px;line-height:1.2;letter-spacing:-.025em;color:var(--ink);margin-top:8px}
+.post .inline-cta p{margin:0;color:var(--ink2)}
+.inline-cta .row{display:flex;flex-wrap:wrap;gap:10px}
+.post .inline-cta .btn{font-size:15px;padding:12px 22px}
+.post .inline-cta .btn-primary{color:#fff}.post .inline-cta .btn-ghost{color:var(--ink);background:transparent}.post .inline-cta .btn-ghost:hover{color:#fff;background:var(--ink)}
+.faq{margin-top:56px}.post .faq h2{margin-top:0}
 .faq details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary{cursor:pointer;font-weight:700;font-size:18px;line-height:1.4;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:'+';color:var(--blue);font-size:22px;line-height:1}.faq details[open] summary::after{content:'–'}
 .faq details p{margin:10px 0 0;color:var(--ink2)}
-.author{display:grid;grid-template-columns:72px 1fr;gap:18px;align-items:center;margin:56px 0 0;padding:24px;border:1px solid var(--line);border-radius:22px}
-.author img{width:72px;height:72px;border-radius:50%;object-fit:cover}
-.author b{display:block;font-size:17px}.author p{margin:4px 0 0;font-size:15px;color:var(--ink2);line-height:1.55}
+.share-end{margin:48px 0 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.author{display:grid;grid-template-columns:88px 1fr;gap:22px;align-items:start;margin:40px 0 0;padding:28px;border:1px solid var(--line);border-radius:24px;font-size:15px;line-height:1.6}
+.author img{width:88px;height:88px;border-radius:50%;object-fit:cover}
+.author .eyebrow{font-size:11px}
+.author b{display:block;font-size:20px;letter-spacing:-.02em;margin:4px 0 2px}
+.post .author p{margin:6px 0 12px;font-size:15px;color:var(--ink2);line-height:1.6}
+.author .links{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:14px;font-weight:700}
+.post .author .links a{text-decoration:none}.post .author .links a:hover{text-decoration:underline}
 .end-cta{margin:40px 0 0;background:var(--blue);color:#fff;border-radius:28px;padding:40px 36px}
-.end-cta h2{color:#fff;margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;line-height:1.15}
-.end-cta p{color:#dfe5ff;margin:0 0 24px}
+.post .end-cta h2{color:#fff;margin:0 0 10px;font-size:clamp(24px,3vw,32px);letter-spacing:-.035em;line-height:1.15}
+.post .end-cta p{color:#dfe5ff;margin:0 0 24px}
 .end-cta .row{display:flex;flex-wrap:wrap;gap:12px}
-.end-cta .btn-primary{background:#fff;color:var(--blue)}.end-cta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.end-cta .btn-ghost:hover{background:#fff;color:var(--blue)}
-.related{margin:72px 0 0}.related h2{font-size:24px;letter-spacing:-.03em;margin:0 0 18px}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
-.card{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:22px;padding:24px;text-decoration:none;transition:border-color .25s,transform .25s}
-.card:hover{border-color:var(--ink);transform:translateY(-3px)}
-.card .tag{align-self:flex-start;font-size:12px;font-weight:700;padding:6px 11px;border-radius:999px;background:#e9eeff;color:var(--blue)}
-.card h3{font-size:21px;line-height:1.2;letter-spacing:-.025em;font-weight:800}
-.card p{font-size:15px;color:var(--ink2);line-height:1.55;flex:1}
-.card small{font-size:13px;color:var(--muted)}
-.list{margin:48px auto 96px}
-footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted)}
+.post .end-cta .btn{color:var(--blue)}
+.end-cta .btn-primary{background:#fff;color:var(--blue)}.post .end-cta .btn-ghost{background:transparent;border-color:rgba(255,255,255,.6);color:#fff}.post .end-cta .btn-ghost:hover{background:#fff;color:var(--blue)}
+
+footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(--muted);margin-top:96px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}.foot nav{display:flex;gap:18px}.foot a{text-decoration:none}.foot a:hover{color:var(--ink)}
 .float{position:fixed;right:18px;bottom:18px;z-index:30;width:56px;height:56px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 30px -8px rgba(0,0,0,.35)}
 .float svg{width:28px;height:28px;fill:#fff}
-@media (max-width:960px){.layout{grid-template-columns:1fr;gap:0}.toc{position:static;order:2;margin-top:48px}.toc-box{display:none}.nav nav{display:none}}
-@media (max-width:600px){body{font-size:16px}.end-cta{padding:30px 22px;border-radius:22px}.end-cta .btn{flex:1 1 100%}.author{grid-template-columns:56px 1fr;padding:18px}.author img{width:56px;height:56px}}
-.masthead{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,320px);align-items:end;gap:32px;padding:24px 0 34px;border-bottom:1px solid var(--ink);margin-bottom:32px}
-.masthead h1,.feature h2{font-weight:800}
-.masthead h1{font-size:clamp(56px,9vw,112px);line-height:.93;letter-spacing:-.065em;margin:14px 0 0}
-.masthead>p{color:var(--ink2);line-height:1.55;padding-bottom:4px;max-width:34ch}
-.edition{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:30px;margin-bottom:88px}
-.feature{display:grid;align-content:start;gap:18px;text-decoration:none;padding-bottom:26px;border-bottom:1px solid var(--line)}
-.feature .copy{display:grid;gap:9px;max-width:62ch;padding:2px 4px}
-.feature h2{font-size:clamp(34px,4.2vw,59px);line-height:1;letter-spacing:-.045em;text-wrap:balance}
-.feature p{color:var(--ink2);line-height:1.56}
-.feature small{color:var(--muted);font-size:13px}
-.feature:hover h2,.edition .card:hover h3{color:var(--blue)}
-.edition-side{display:grid;align-content:start;gap:18px;min-width:0}
-.edition-side h2{font-size:12px;text-transform:uppercase;letter-spacing:.18em;line-height:1.4;padding-block:5px 9px;border-bottom:1px solid var(--line)}
-.edition-side .card{display:grid;grid-template-columns:minmax(86px,34%) 1fr;gap:14px;align-items:start;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 18px}
-.edition-side .card.text-only{grid-template-columns:1fr}
-.edition-side .card:hover{transform:none}
-.edition-side .card h3{font-size:clamp(17px,2vw,23px)}
-.edition-side .card p{font-size:14px}
-.card .copy{display:grid;gap:8px}
-.card .tag{justify-self:start}
-.feature img,.card .cover-image,.article-cover img{width:100%;height:auto;display:block;object-fit:cover;background:var(--soft)}
-.feature img{aspect-ratio:16/10;border-radius:4px}
-.card .cover-image{aspect-ratio:16/10;border-radius:4px}
-.edition-side .cover-image{aspect-ratio:1/1}
-.article-cover{margin:34px 0 0}
-.article-cover img{aspect-ratio:2/1;border-radius:4px}
-.article-cover figcaption{font-size:12px;color:var(--ink2);margin-top:8px;text-align:right}
-.article-cover a{text-underline-offset:3px}
-.hero h1{font-size:clamp(42px,6.4vw,84px);line-height:.99;max-width:20ch}
-.post{font-size:clamp(17px,1.7vw,19px);line-height:1.8}
-.post .related .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
-@media (max-width:800px){.masthead{grid-template-columns:1fr;gap:14px}.edition{grid-template-columns:1fr;gap:26px}.edition-side .card{grid-template-columns:minmax(100px,27%) 1fr}.article-cover img{aspect-ratio:16/10}}
-@media (max-width:440px){.edition-side .card{grid-template-columns:92px 1fr}.masthead{padding-top:14px}.edition-side .card p{display:none}}
+
+@media (max-width:1180px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.latest{grid-template-columns:minmax(0,1fr) 300px;gap:44px}.art-layout{gap:56px;grid-template-columns:minmax(0,1fr) 260px}}
+@media (max-width:1023px){.art-layout{grid-template-columns:1fr;margin-top:40px}.art-aside{display:none}.toc-m{display:block}.post{max-width:none}}
+@media (max-width:960px){.nav nav{display:none}.masthead,.cat-head{grid-template-columns:1fr;gap:22px}.highlights{grid-template-columns:1fr;gap:40px}
+.hl-side{grid-template-columns:1fr 1fr;gap:28px}.hl-side .card+.card{padding-top:0;border-top:0}
+.latest{grid-template-columns:1fr}.sidebar{position:static;grid-template-columns:1fr 1fr}.sidebar .about{grid-column:1/-1}
+.grid,.grid.c3{grid-template-columns:repeat(2,minmax(0,1fr))}.cta-band{grid-template-columns:1fr;padding:36px 32px}}
+@media (max-width:640px){
+body{font-size:16px}.wrap{width:calc(100% - 32px)}.nav{height:64px}.nav .btn{padding:9px 14px;font-size:13px}
+.crumbs{margin:22px 0 12px}
+.masthead{padding-bottom:26px}.masthead h1{font-size:clamp(46px,15vw,72px)}
+.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}.chips::-webkit-scrollbar{display:none}
+.highlights{margin-top:28px}.feature p{font-size:16px}
+.hl-side{grid-template-columns:1fr;gap:24px}
+.hl-side .card>a,.grid.c2 .card>a,.list-mode .card>a{grid-template-columns:116px 1fr;gap:14px}
+.hl-side .card .media,.grid.c2 .card .media,.list-mode .card .media{aspect-ratio:1/1}
+.hl-side .card h3,.grid.c2 .card h3,.list-mode .card h3{font-size:17px}
+.hl-side .card p,.grid.c2 .card p,.list-mode .card p{display:none}
+.hl-side .card .tag,.grid.c2 .card .tag,.list-mode .card .tag{font-size:11px;padding:3px 9px}
+.hl-side .ph span,.grid.c2 .ph span,.list-mode .ph span{display:none}
+.grid.c2{grid-template-columns:1fr;gap:22px}
+.band{margin-top:72px}.band-head{flex-wrap:wrap}
+.band-scroll .grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;margin-inline:-16px;padding:0 16px 6px;scrollbar-width:none}.band-scroll .grid::-webkit-scrollbar{display:none}
+.band-scroll .grid .card{flex:0 0 80%;scroll-snap-align:start}
+.grid.c3{grid-template-columns:1fr}
+.sidebar{grid-template-columns:1fr}
+.cta-band{padding:30px 22px;border-radius:22px;margin-top:72px}.cta-band .btn{flex:1 1 100%}
+.art-head h1{font-size:clamp(34px,10vw,48px)}
+.article-cover{margin-top:28px;margin-inline:-16px}.article-cover .media{aspect-ratio:16/10;border-radius:0}.article-cover .ph{aspect-ratio:2/1}.article-cover figcaption{padding:0 16px}
+.share>span{width:100%}
+.inline-cta{padding:24px 20px;margin-inline:-4px}.post .inline-cta .btn{flex:1 1 100%}
+.end-cta{padding:30px 22px;border-radius:22px}.end-cta .btn{flex:1 1 100%}
+.author{grid-template-columns:60px 1fr;gap:16px;padding:20px}.author img{width:60px;height:60px}
+.empty{padding:28px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://rodrystudio.com.br/blog/#blog", "name": "Blog da Rodry Studio", "url": "https://rodrystudio.com.br/blog/", "inLanguage": "pt-BR", "publisher": {"@type": "ProfessionalService", "@id": "https://rodrystudio.com.br/#estudio", "name": "Rodry Studio", "url": "https://rodrystudio.com.br/", "logo": "https://rodrystudio.com.br/img/rodry-logo.png"}, "author": {"@type": "Person", "@id": "https://rodrystudio.com.br/#laercio", "name": "Laércio Rodry", "jobTitle": "Brand designer", "url": "https://rodrystudio.com.br/", "sameAs": ["https://www.instagram.com/laerciorodry/", "https://www.behance.net/laerciodesign"]}, "blogPost": [{"@type": "BlogPosting", "headline": "Branding para personal trainer: crie uma marca que vende confiança", "url": "https://rodrystudio.com.br/blog/branding-para-personal-trainer/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Quando fazer rebranding: 7 sinais de que a marca ficou para trás", "url": "https://rodrystudio.com.br/blog/quando-fazer-rebranding/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Quanto custa uma identidade visual? O que define o preço", "url": "https://rodrystudio.com.br/blog/quanto-custa-identidade-visual/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Branding para brasileiro: como criar marca forte e local", "url": "https://rodrystudio.com.br/blog/branding-para-brasileiro-como-criar-marca-forte-e-local/", "datePublished": "2026-12-09"}, {"@type": "BlogPosting", "headline": "Manual de identidade visual: guia completo para sua marca", "url": "https://rodrystudio.com.br/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/", "datePublished": "2026-12-08"}, {"@type": "BlogPosting", "headline": "Logo para empresa: como criar um logo que represente a sua marca", "url": "https://rodrystudio.com.br/blog/logo-para-empresa/", "datePublished": "2026-12-05"}, {"@type": "BlogPosting", "headline": "Como escolher um designer de marcas: 7 perguntas antes de contratar", "url": "https://rodrystudio.com.br/blog/como-escolher-designer-de-marcas/", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "Identidade visual para academia: 6 decisões que fazem o aluno valorizar a sua marca", "url": "https://rodrystudio.com.br/blog/identidade-visual-para-academia/", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "Logo ou identidade visual? A diferença e qual a sua empresa precisa", "url": "https://rodrystudio.com.br/blog/logo-ou-identidade-visual/", "datePublished": "2026-11-30"}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Blog", "@id": "https://rodrystudio.com.br/blog/#blog", "name": "Blog da Rodry Studio", "url": "https://rodrystudio.com.br/blog/", "inLanguage": "pt-BR", "publisher": {"@type": "ProfessionalService", "@id": "https://rodrystudio.com.br/#estudio", "name": "Rodry Studio", "url": "https://rodrystudio.com.br/", "logo": "https://rodrystudio.com.br/img/rodry-logo.png"}, "author": {"@type": "Person", "@id": "https://rodrystudio.com.br/#laercio", "name": "Laércio Rodry", "jobTitle": "Brand designer", "url": "https://rodrystudio.com.br/", "image": "https://rodrystudio.com.br/img/laercio-hd.jpg", "sameAs": ["https://www.instagram.com/laerciorodry/", "https://www.behance.net/laerciodesign"]}, "blogPost": [{"@type": "BlogPosting", "headline": "Branding para personal trainer: crie uma marca que vende confiança", "url": "https://rodrystudio.com.br/blog/branding-para-personal-trainer/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Quando fazer rebranding: 7 sinais de que a marca ficou para trás", "url": "https://rodrystudio.com.br/blog/quando-fazer-rebranding/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Quanto custa uma identidade visual? O que define o preço", "url": "https://rodrystudio.com.br/blog/quanto-custa-identidade-visual/", "datePublished": "2026-12-11"}, {"@type": "BlogPosting", "headline": "Branding para brasileiro: como criar marca forte e local", "url": "https://rodrystudio.com.br/blog/branding-para-brasileiro-como-criar-marca-forte-e-local/", "datePublished": "2026-12-09"}, {"@type": "BlogPosting", "headline": "Manual de identidade visual: guia completo para sua marca", "url": "https://rodrystudio.com.br/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/", "datePublished": "2026-12-08"}, {"@type": "BlogPosting", "headline": "Logo para empresa: como criar um logo que represente a sua marca", "url": "https://rodrystudio.com.br/blog/logo-para-empresa/", "datePublished": "2026-12-05"}, {"@type": "BlogPosting", "headline": "Como escolher um designer de marcas: 7 perguntas antes de contratar", "url": "https://rodrystudio.com.br/blog/como-escolher-designer-de-marcas/", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "Identidade visual para academia: 6 decisões que fazem o aluno valorizar a sua marca", "url": "https://rodrystudio.com.br/blog/identidade-visual-para-academia/", "datePublished": "2026-11-30"}, {"@type": "BlogPosting", "headline": "Logo ou identidade visual? A diferença e qual a sua empresa precisa", "url": "https://rodrystudio.com.br/blog/logo-ou-identidade-visual/", "datePublished": "2026-11-30"}]}]}</script>
 </head>
 <body>
 <header>
   <div class="wrap nav">
-    <a href="/" aria-label="Rodry Studio, página inicial"><img src="/img/rodry-logo-dark.svg" alt="Rodry Studio de Design" style="height:32px;width:auto"></a>
+    <a href="/" aria-label="Rodry Studio, página inicial"><img src="/img/rodry-logo-dark.svg" alt="Rodry Studio de Design" width="146" height="32" style="height:32px;width:auto"></a>
     <nav aria-label="Seções">
       <a href="/#projetos">Projetos</a><a href="/#servicos">Serviços</a><a href="/#processo">Processo</a><a href="/blog/" aria-current="page">Blog</a><a href="/#diagnostico">Diagnóstico</a>
     </nav>
@@ -136,12 +275,35 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
   </div>
 </header>
 <main>
-<section class="wrap">
+<div class="wrap">
   <nav class="crumbs" aria-label="Você está em"><a href="/">Início</a> › Blog</nav>
-  <div class="masthead"><div><p class="eyebrow"><i>●</i>Blog da Rodry Studio</p><h1>Branding na prática.</h1></div>
-  <p>Identidade visual, rebranding e posicionamento, com casos reais de academias, studios e empresas em crescimento.</p></div>
-  <div class="edition"><a class="feature" href="/blog/branding-para-personal-trainer/"><img class="cover-image" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" fetchpriority="high"><div class="copy"><span class="eyebrow">Branding</span><h2>Branding para personal trainer: crie uma marca que vende confiança</h2><p>Branding para personal trainer é construir uma marca que passa confiança antes da primeira aula. Veja o que definir e por onde começar a sua marca pessoal.</p><small>11 de dezembro de 2026 · 5 min de leitura</small></div></a><div class="edition-side"><h2>Mais artigos</h2><a class="card" href="/blog/quando-fazer-rebranding/"><img class="cover-image" src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">Rebranding</span><h3>Quando fazer rebranding: 7 sinais de que a marca ficou para trás</h3><p>Rebranding é para quando a empresa mudou e a marca não acompanhou. Veja 7 sinais de que chegou a hora e como saber se basta um ajuste simples.</p><small>11 de dezembro de 2026 · 4 min de leitura</small></div></a><a class="card" href="/blog/quanto-custa-identidade-visual/"><img class="cover-image" src="https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">Identidade visual</span><h3>Quanto custa uma identidade visual? O que define o preço</h3><p>O preço de uma identidade visual depende do escopo, da pesquisa e do uso da marca. Veja o que entra no valor e como pedir uma proposta sem surpresas.</p><small>11 de dezembro de 2026 · 4 min de leitura</small></div></a><a class="card" href="/blog/branding-para-brasileiro-como-criar-marca-forte-e-local/"><img class="cover-image" src="https://images.unsplash.com/photo-1503551723145-6c040742065b?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">branding</span><h3>Branding para brasileiro: como criar marca forte e local</h3><p>Guia prático de branding para empreendedores brasileiros. Aprenda identidade visual, rebranding e presença digital em passos claros para se destacar no mercado.</p><small>9 de dezembro de 2026 · 6 min de leitura</small></div></a><a class="card" href="/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/"><img class="cover-image" src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">identidade visual</span><h3>Manual de identidade visual: guia completo para sua marca</h3><p>Descubra o que é um manual de identidade visual, seus elementos essenciais e como criar um guia prático para garantir consistência em todas as suas comunicações.</p><small>8 de dezembro de 2026 · 5 min de leitura</small></div></a><a class="card" href="/blog/logo-para-empresa/"><img class="cover-image" src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">logo</span><h3>Logo para empresa: como criar um logo que represente a sua marca</h3><p>Crie um logo para sua empresa que seja único e represente sua marca de forma eficaz, aumentando a identidade visual e o reconhecimento da sua empresa.</p><small>5 de dezembro de 2026 · 6 min de leitura</small></div></a><a class="card" href="/blog/como-escolher-designer-de-marcas/"><img class="cover-image" src="https://images.unsplash.com/photo-1634245482616-ea3ae51b82d5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">Designer de marcas</span><h3>Como escolher um designer de marcas: 7 perguntas antes de contratar</h3><p>O que perguntar antes de contratar um designer de marcas ou de identidade visual, como avaliar o portfólio e o processo, e os sinais de que vai dar errado.</p><small>30 de novembro de 2026 · 4 min de leitura</small></div></a><a class="card" href="/blog/identidade-visual-para-academia/"><img class="cover-image" src="https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">Fitness e bem-estar</span><h3>Identidade visual para academia: 6 decisões que fazem o aluno valorizar a sua marca</h3><p>Como criar a identidade visual de uma academia ou studio: posicionamento, público, cores, símbolo, aplicações e redes sociais, com exemplos reais de projetos fitness.</p><small>30 de novembro de 2026 · 4 min de leitura</small></div></a><a class="card" href="/blog/logo-ou-identidade-visual/"><img class="cover-image" src="https://images.unsplash.com/photo-1623305463957-df17547327cb?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"><div class="copy"><span class="tag">Identidade visual</span><h3>Logo ou identidade visual? A diferença e qual a sua empresa precisa</h3><p>Logo é uma peça; identidade visual é o sistema completo que faz a marca ser reconhecida. Entenda a diferença, o que cada um inclui e quando investir em cada um.</p><small>30 de novembro de 2026 · 3 min de leitura</small></div></a></div></div>
+  <section class="masthead"><div><p class="eyebrow"><i>●</i>Blog da Rodry Studio</p><h1>Branding na prática.</h1></div>
+    <div class="intro"><p>Identidade visual, rebranding e posicionamento, com casos reais de academias, studios e empresas em crescimento.</p><form class="search" action="/blog/busca/" method="get" role="search" data-search><label class="sr" for="q">Buscar no blog</label><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" name="q" value="" placeholder="Buscar artigos: logo, cores, rebranding…" autocomplete="off" enterkeyhint="search"><button class="btn btn-primary" type="submit">Buscar</button></form></div></section>
+  <nav class="chips" aria-label="Categorias"><a class="chip" href="/blog/" aria-current="page">Todos</a><a class="chip" href="/blog/categoria/branding/">Branding <small>8</small></a><a class="chip" href="/blog/categoria/identidade-visual/">Identidade visual <small>8</small></a><a class="chip" href="/blog/categoria/logo/">Logo <small>2</small></a><a class="chip" href="/blog/categoria/rebranding/">Rebranding <small>1</small></a><a class="chip" href="/blog/categoria/designer-de-marcas/">Designer de marcas <small>1</small></a><a class="chip" href="/blog/categoria/fitness-e-bem-estar/">Fitness e bem-estar <small>1</small></a></nav>
+  <section id="resultados" class="results" aria-live="polite" hidden></section>
+  <div data-hide-on-search>
+  <section class="highlights" aria-label="Destaques"><article class="feature"><a href="/blog/branding-para-personal-trainer/"><div class="media"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" fetchpriority="high"></div><div class="copy"><p class="eyebrow"><i>●</i>Branding</p><h2>Branding para personal trainer: crie uma marca que vende confiança</h2><p>Branding para personal trainer é construir uma marca que passa confiança antes da primeira aula. Veja o que definir e por onde começar a sua marca pessoal.</p><small class="when">11 de dezembro de 2026 · 5 min de leitura</small></div></a></article><div class="hl-side"><article class="card"><a href="/blog/quando-fazer-rebranding/"><div class="media"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Rebranding</span><h3>Quando fazer rebranding: 7 sinais de que a marca ficou para trás</h3><p>Rebranding é para quando a empresa mudou e a marca não acompanhou. Veja 7 sinais de que chegou a hora e como saber se basta um ajuste simples.</p><small class="when">11 de dezembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/quanto-custa-identidade-visual/"><div class="media"><img src="https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Quanto custa uma identidade visual? O que define o preço</h3><p>O preço de uma identidade visual depende do escopo, da pesquisa e do uso da marca. Veja o que entra no valor e como pedir uma proposta sem surpresas.</p><small class="when">11 de dezembro de 2026 · 4 min de leitura</small></div></a></article></div></section>
+  <section class="band band-scroll" aria-labelledby="cat-branding">
+  <div class="band-head"><div><h2 id="cat-branding">Branding</h2><p>Estratégia, posicionamento e percepção de marca: como fazer o seu negócio ser lembrado e escolhido pelo valor, não pelo preço.</p></div><a class="more" href="/blog/categoria/branding/">Ver todos (8) →</a></div>
+  <div class="grid"><article class="card"><a href="/blog/branding-para-brasileiro-como-criar-marca-forte-e-local/"><div class="media"><img src="https://images.unsplash.com/photo-1503551723145-6c040742065b?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Branding</span><h3>Branding para brasileiro: como criar marca forte e local</h3><p>Guia prático de branding para empreendedores brasileiros. Aprenda identidade visual, rebranding e presença digital em passos claros para se destacar no mercado.</p><small class="when">9 de dezembro de 2026 · 6 min de leitura</small></div></a></article><article class="card"><a href="/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/"><div class="media"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Manual de identidade visual: guia completo para sua marca</h3><p>Descubra o que é um manual de identidade visual, seus elementos essenciais e como criar um guia prático para garantir consistência em todas as suas comunicações.</p><small class="when">8 de dezembro de 2026 · 5 min de leitura</small></div></a></article><article class="card"><a href="/blog/logo-para-empresa/"><div class="media"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Logo</span><h3>Logo para empresa: como criar um logo que represente a sua marca</h3><p>Crie um logo para sua empresa que seja único e represente sua marca de forma eficaz, aumentando a identidade visual e o reconhecimento da sua empresa.</p><small class="when">5 de dezembro de 2026 · 6 min de leitura</small></div></a></article><article class="card"><a href="/blog/como-escolher-designer-de-marcas/"><div class="media"><img src="https://images.unsplash.com/photo-1634245482616-ea3ae51b82d5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Designer de marcas</span><h3>Como escolher um designer de marcas: 7 perguntas antes de contratar</h3><p>O que perguntar antes de contratar um designer de marcas ou de identidade visual, como avaliar o portfólio e o processo, e os sinais de que vai dar errado.</p><small class="when">30 de novembro de 2026 · 4 min de leitura</small></div></a></article></div>
+</section><section class="band band-scroll" aria-labelledby="cat-identidade-visual">
+  <div class="band-head"><div><h2 id="cat-identidade-visual">Identidade visual</h2><p>Cores, tipografia, símbolo e aplicações: como construir um sistema visual coerente que faz a sua marca ser reconhecida em qualquer lugar.</p></div><a class="more" href="/blog/categoria/identidade-visual/">Ver todos (8) →</a></div>
+  <div class="grid"><article class="card"><a href="/blog/quanto-custa-identidade-visual/"><div class="media"><img src="https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Quanto custa uma identidade visual? O que define o preço</h3><p>O preço de uma identidade visual depende do escopo, da pesquisa e do uso da marca. Veja o que entra no valor e como pedir uma proposta sem surpresas.</p><small class="when">11 de dezembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/"><div class="media"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Manual de identidade visual: guia completo para sua marca</h3><p>Descubra o que é um manual de identidade visual, seus elementos essenciais e como criar um guia prático para garantir consistência em todas as suas comunicações.</p><small class="when">8 de dezembro de 2026 · 5 min de leitura</small></div></a></article><article class="card"><a href="/blog/logo-ou-identidade-visual/"><div class="media"><img src="https://images.unsplash.com/photo-1623305463957-df17547327cb?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Logo ou identidade visual? A diferença e qual a sua empresa precisa</h3><p>Logo é uma peça; identidade visual é o sistema completo que faz a marca ser reconhecida. Entenda a diferença, o que cada um inclui e quando investir em cada um.</p><small class="when">30 de novembro de 2026 · 3 min de leitura</small></div></a></article><article class="card"><a href="/blog/identidade-visual-para-academia/"><div class="media"><img src="https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Fitness e bem-estar</span><h3>Identidade visual para academia: 6 decisões que fazem o aluno valorizar a sua marca</h3><p>Como criar a identidade visual de uma academia ou studio: posicionamento, público, cores, símbolo, aplicações e redes sociais, com exemplos reais de projetos fitness.</p><small class="when">30 de novembro de 2026 · 4 min de leitura</small></div></a></article></div>
 </section>
+  <section class="band" aria-labelledby="ultimos">
+    <div class="band-head"><h2 id="ultimos">Últimos artigos</h2></div>
+    <div class="latest"><div><div class="grid c2"><article class="card"><a href="/blog/branding-para-personal-trainer/"><div class="media"><img src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Branding</span><h3>Branding para personal trainer: crie uma marca que vende confiança</h3><p>Branding para personal trainer é construir uma marca que passa confiança antes da primeira aula. Veja o que definir e por onde começar a sua marca pessoal.</p><small class="when">11 de dezembro de 2026 · 5 min de leitura</small></div></a></article><article class="card"><a href="/blog/quando-fazer-rebranding/"><div class="media"><img src="https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Rebranding</span><h3>Quando fazer rebranding: 7 sinais de que a marca ficou para trás</h3><p>Rebranding é para quando a empresa mudou e a marca não acompanhou. Veja 7 sinais de que chegou a hora e como saber se basta um ajuste simples.</p><small class="when">11 de dezembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/quanto-custa-identidade-visual/"><div class="media"><img src="https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Quanto custa uma identidade visual? O que define o preço</h3><p>O preço de uma identidade visual depende do escopo, da pesquisa e do uso da marca. Veja o que entra no valor e como pedir uma proposta sem surpresas.</p><small class="when">11 de dezembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/branding-para-brasileiro-como-criar-marca-forte-e-local/"><div class="media"><img src="https://images.unsplash.com/photo-1503551723145-6c040742065b?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Branding</span><h3>Branding para brasileiro: como criar marca forte e local</h3><p>Guia prático de branding para empreendedores brasileiros. Aprenda identidade visual, rebranding e presença digital em passos claros para se destacar no mercado.</p><small class="when">9 de dezembro de 2026 · 6 min de leitura</small></div></a></article><article class="card"><a href="/blog/manual-de-identidade-visual-guia-completo-para-sua-marca/"><div class="media"><img src="https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Manual de identidade visual: guia completo para sua marca</h3><p>Descubra o que é um manual de identidade visual, seus elementos essenciais e como criar um guia prático para garantir consistência em todas as suas comunicações.</p><small class="when">8 de dezembro de 2026 · 5 min de leitura</small></div></a></article><article class="card"><a href="/blog/logo-para-empresa/"><div class="media"><img src="https://images.unsplash.com/photo-1498075702571-ecb018f3752d?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Logo</span><h3>Logo para empresa: como criar um logo que represente a sua marca</h3><p>Crie um logo para sua empresa que seja único e represente sua marca de forma eficaz, aumentando a identidade visual e o reconhecimento da sua empresa.</p><small class="when">5 de dezembro de 2026 · 6 min de leitura</small></div></a></article><article class="card"><a href="/blog/como-escolher-designer-de-marcas/"><div class="media"><img src="https://images.unsplash.com/photo-1634245482616-ea3ae51b82d5?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Designer de marcas</span><h3>Como escolher um designer de marcas: 7 perguntas antes de contratar</h3><p>O que perguntar antes de contratar um designer de marcas ou de identidade visual, como avaliar o portfólio e o processo, e os sinais de que vai dar errado.</p><small class="when">30 de novembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/identidade-visual-para-academia/"><div class="media"><img src="https://images.unsplash.com/photo-1778828494354-9b717d36dc99?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Fitness e bem-estar</span><h3>Identidade visual para academia: 6 decisões que fazem o aluno valorizar a sua marca</h3><p>Como criar a identidade visual de uma academia ou studio: posicionamento, público, cores, símbolo, aplicações e redes sociais, com exemplos reais de projetos fitness.</p><small class="when">30 de novembro de 2026 · 4 min de leitura</small></div></a></article><article class="card"><a href="/blog/logo-ou-identidade-visual/"><div class="media"><img src="https://images.unsplash.com/photo-1623305463957-df17547327cb?auto=format&amp;fit=crop&amp;w=1440&amp;h=900&amp;q=78" alt="" width="1440" height="900" decoding="async" loading="lazy"></div><div class="copy"><span class="tag">Identidade visual</span><h3>Logo ou identidade visual? A diferença e qual a sua empresa precisa</h3><p>Logo é uma peça; identidade visual é o sistema completo que faz a marca ser reconhecida. Entenda a diferença, o que cada um inclui e quando investir em cada um.</p><small class="when">30 de novembro de 2026 · 3 min de leitura</small></div></a></article></div></div>
+  <aside class="sidebar">
+    <section class="box about" aria-label="Sobre o autor"><div class="who"><img src="/img/laercio-hd.jpg" alt="Laércio Rodry" width="64" height="64" loading="lazy" decoding="async"><div><b>Laércio Rodry</b><span>Brand designer · Rodry Studio</span></div></div>
+      <p>Brand designer há mais de 10 anos, formado em Administração e pós-graduado em Gestão Estratégica de Negócios (UFRN). Fundador da Rodry Studio, estúdio de branding em Campinas (SP) que atende todo o Brasil e o exterior.</p><a class="more" href="/">Conheça o estúdio →</a></section>
+    <section class="box"><span class="box-title">Comece por aqui</span><ol class="start"><li><a href="/blog/logo-ou-identidade-visual/">Logo ou identidade visual? A diferença e qual a sua empresa precisa</a></li><li><a href="/blog/quanto-custa-identidade-visual/">Quanto custa uma identidade visual? O que define o preço</a></li><li><a href="/blog/quando-fazer-rebranding/">Quando fazer rebranding: 7 sinais de que a marca ficou para trás</a></li></ol></section>
+    <section class="box"><span class="box-title">Categorias</span><ul class="cat-list"><li><a href="/blog/categoria/branding/">Branding<small>8</small></a></li><li><a href="/blog/categoria/identidade-visual/">Identidade visual<small>8</small></a></li><li><a href="/blog/categoria/logo/">Logo<small>2</small></a></li><li><a href="/blog/categoria/rebranding/">Rebranding<small>1</small></a></li><li><a href="/blog/categoria/designer-de-marcas/">Designer de marcas<small>1</small></a></li><li><a href="/blog/categoria/fitness-e-bem-estar/">Fitness e bem-estar<small>1</small></a></li></ul></section>
+    <section class="dark"><strong>Diagnóstico gratuito da sua marca</strong><p>Descubra a nota da sua marca em 3 minutos, com um plano em 3 passos.</p><a class="btn btn-primary" href="/#diagnostico" data-diag="marca">Fazer o diagnóstico</a><a class="btn btn-ghost" href="https://wa.me/5584996358039?text=Ol%C3%A1%2C%20La%C3%A9rcio!%20Vim%20pelo%20blog%20e%20quero%20conversar%20sobre%20a%20minha%20marca." target="_blank" rel="noopener">Conversar no WhatsApp</a></section>
+  </aside>
+    </div>
+  </section>
+  </div>
+</div>
 </main>
 <footer>
   <div class="wrap foot">
@@ -150,6 +312,7 @@ footer{border-top:1px solid var(--line);padding:28px 0;font-size:14px;color:var(
   </div>
 </footer>
 <a class="float" href="https://wa.me/5584996358039?text=Ol%C3%A1%2C%20La%C3%A9rcio!%20Vim%20pelo%20blog%20e%20quero%20conversar%20sobre%20a%20minha%20marca." target="_blank" rel="noopener" aria-label="Conversar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg></a>
+<script src="/blog/blog.js?v=dedb3a35" defer></script>
 <script src="/diag.js?v=5" defer></script>
 </body>
 </html>
