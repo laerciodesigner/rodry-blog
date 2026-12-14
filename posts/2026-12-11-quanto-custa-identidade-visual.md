@@ -10,7 +10,7 @@ cover_alt: Caderno aberto com caneta e lápis sobre uma mesa de madeira
 cover_credit: Clay Banks · Unsplash
 cover_source: https://unsplash.com/photos/n9AaeihA9HI
 ---
-<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Clay Banks; Balázs Kétyi; Maureen Sgro -->
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Clay Banks; Glen Carrie (7MLYtRmuvdI); Maureen Sgro -->
 
 Todo mundo quer saber o número logo na primeira mensagem. Eu entendo. Mas a resposta honesta é: **o preço de uma identidade visual depende do que você precisa que a marca faça**. Um logo simples e um sistema completo com manual são trabalhos muito diferentes, e o valor acompanha.
 
@@ -24,7 +24,7 @@ Uma academia que vai abrir as portas precisa de fachada, uniforme, redes sociais
 
 > Preço baixo demais costuma significar que alguma etapa foi pulada, quase sempre a pesquisa.
 
-![Catálogo de cores aberto ao lado de um tablet com esboços de paleta](https://images.unsplash.com/photo-1561070791-2526d30994b5?auto=format&fit=crop&w=1440&h=900&q=78)
+![Régua branca sobre uma mesa de madeira](https://images.unsplash.com/photo-1589375809237-9759d19a9636?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## O que define o valor do projeto?
 

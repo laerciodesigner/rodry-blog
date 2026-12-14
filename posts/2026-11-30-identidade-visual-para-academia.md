@@ -11,6 +11,8 @@ cover_source: https://unsplash.com/photos/dark-gym-interior-with-exercise-equipm
 featured: true
 faq: Quais cores usar na identidade visual de uma academia? | Não existe cor certa para academia. A cor certa é a que comunica o seu posicionamento: cores vibrantes para públicos jovens e infantis, tons sóbrios para performance e premium. O importante é ter uma cor dominante e usá-la com consistência. || Academia pequena precisa de identidade visual? | Sim, e talvez mais do que as grandes. Uma marca bem resolvida faz uma academia pequena parecer especializada e premium, o que permite cobrar pelo valor e não competir com redes de baixo custo. || O que é preciso aplicar primeiro? | Fachada, Instagram e uniforme. São os três pontos que o aluno mais vê, antes e depois de se matricular. || Personal trainer precisa de marca? | Precisa. Personal vende confiança e resultado, e uma marca pessoal bem feita transmite isso antes da primeira aula, como no projeto do personal Júlio Silva.
 ---
+<!-- Imagem do corpo (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): Joanna Kosinska (3BgkveM3y_k) -->
+
 Academia é um dos mercados mais disputados que existem. Tem rede de baixo custo em cada esquina, studio boutique abrindo todo mês e personal trainer em todo lugar. Nesse cenário, quem não tem uma marca clara acaba competindo pelo único critério que sobra: preço.
 
 Grande parte do meu trabalho é com academias, studios e profissionais de fitness. Estas são as seis decisões que mais fazem diferença na identidade visual desse tipo de negócio.
@@ -43,6 +45,8 @@ Escolha uma cor dominante e use-a com disciplina. No **Planeta Corpo Studio**, o
 A marca de uma academia vai parar em lugares pequenos: ícone do Instagram, bordado no uniforme, garrafinha, crachá. O símbolo precisa ser simples o bastante para ser reconhecido com poucos milímetros.
 
 No projeto do personal trainer **Júlio Silva**, o símbolo une o J ao S num gesto de força. Ele funciona no uniforme, no relógio, na toalha e na garrafinha, sempre legível.
+
+![Envelope fechado com fita, lápis e folhas de eucalipto sobre fundo branco](https://images.unsplash.com/photo-1494319827402-c4b839aed26b?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## 5. Pense nas aplicações desde o começo
 

@@ -10,6 +10,8 @@ cover_credit: Kelly Sikkema · Unsplash
 cover_source: https://unsplash.com/photos/a-piece-of-paper-a-pencil-and-a-ruler-on-a-table-ZInLhWJCZTI
 faq: Qual a diferença entre designer de marcas e designer gráfico? | O designer gráfico cria peças (posts, banners, folders). O designer de marcas, ou brand designer, cria o sistema que dá origem a todas essas peças: posicionamento, logo, cores, tipografia, grafismos e regras de uso. || Preciso contratar um designer da minha cidade? | Não. Um projeto de identidade visual pode ser feito todo online, com reuniões por vídeo e conversa pelo WhatsApp. Eu atendo empresas de todo o Brasil e do exterior dessa forma. || Quanto tempo leva um projeto de identidade visual? | Em geral, de 15 a 30 dias úteis, dependendo do escopo. O prazo de cada etapa deve estar escrito na proposta antes de começar. || O que eu devo receber no final? | Os arquivos da marca em PNG, JPG, SVG, PDF e vetorial, com as versões do logo, e, no projeto completo, um manual de identidade visual com as regras de uso.
 ---
+<!-- Imagem do corpo (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): Cameron Arksey (cvrSvFK5Okg) -->
+
 Escolher quem vai criar a sua marca é uma das decisões que mais pesam no seu negócio, e quase ninguém sabe o que perguntar. O resultado é conhecido: um logo bonito que não conversa com o público, não aguenta ser aplicado na fachada e, em dois anos, precisa ser refeito.
 
 Crio marcas há mais de 10 anos. Abaixo estão as perguntas que eu faria se estivesse do outro lado da mesa.
@@ -35,6 +37,8 @@ Isso mostra se o designer pensa em **identidade visual**, que é o sistema compl
 Não é obrigatório, mas ajuda muito. Cada mercado tem códigos próprios. Uma academia infantil precisa transmitir diversão e segurança para os pais; uma academia de alta performance precisa transmitir disciplina.
 
 Foi o que fiz em dois projetos do mesmo segmento com caminhos opostos: o brandbook da **Tio Arthur**, a primeira academia infantil do Brasil, com paleta vibrante e mascotes 3D, e a marca da **FocoGym**, construída do zero com foco em performance, com um manual de 47 páginas.
+
+![Lápis de cor alinhados sobre uma mesa de madeira](https://images.unsplash.com/photo-1762542531647-9afc2ad5cbc8?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## 4. O que exatamente está incluído na proposta?
 

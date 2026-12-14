@@ -10,6 +10,8 @@ cover_credit: Unsplash
 cover_source: https://unsplash.com/photos/two-blank-business-cards-sitting-on-top-of-each-other-XdlhXRH_UJw
 faq: Logo e logotipo são a mesma coisa? | No dia a dia, sim. Tecnicamente, logotipo é a parte escrita (o nome desenhado) e o símbolo é o ícone. Muitas marcas usam os dois juntos ou separados, conforme o espaço. || Posso começar só com o logo e fazer a identidade depois? | Pode, mas o ideal é que o logo nasça já pensando no sistema. Logos criados isolados costumam ser refeitos quando a empresa precisa aplicar a marca em mais lugares. || O que é um manual de identidade visual? | É o documento com as regras de uso da marca: versões do logo, cores com códigos, tipografias, grafismos, aplicações e usos incorretos. Ele garante que qualquer pessoa aplique a marca do jeito certo. || Quanto tempo leva para criar uma identidade visual completa? | Em geral, de 15 a 30 dias úteis, conforme o escopo do projeto.
 ---
+<!-- Imagem do corpo (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): Marissa Grootes (vdaJJbls3xE) -->
+
 "Preciso de um logo." É a frase que mais escuto no primeiro contato. Na maioria das vezes, o que a pessoa precisa mesmo é de uma identidade visual. E a diferença entre os dois explica por que tanta empresa troca de logo e continua com uma marca fraca.
 
 ## O que é um logo
@@ -36,6 +38,8 @@ Identidade visual é o **sistema completo** que nasce junto com o logo e faz a m
 Quando criei a marca do **Planeta Corpo Studio**, o símbolo une as letras P e C num corpo em movimento. Isso é o logo. Mas o que fez a marca ser memorável foi o sistema em volta dele: um azul elétrico como cor dominante, uma tipografia dinâmica e uma estampa própria que aparece nos posts, nos uniformes e no espaço do studio.
 
 Se você tirar o logo de um post do Planeta Corpo, ainda dá para saber de quem é. Esse é o teste de uma boa identidade visual.
+
+![Caderno de espiral em branco com caneta e régua sobre fundo claro](https://images.unsplash.com/photo-1531346878377-a5be20888e57?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Por que isso afeta o quanto você cobra
 
