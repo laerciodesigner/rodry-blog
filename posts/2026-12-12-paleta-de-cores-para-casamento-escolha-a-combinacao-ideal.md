@@ -34,11 +34,11 @@ Use ferramentas online, como o Adobe Color, para testar combinações. Selecione
 
 Não se esqueça de considerar a iluminação do local. Um espaço ao ar livre ao entardecer pode realçar tons quentes, enquanto um salão com luz artificial favorece cores mais frias.  
 
-## Combinações clássicas e tendências para 2024  
+## Combinações clássicas e tendências em alta
 
 Algumas combinações permanecem atemporais: azul marinho + dourado, rosa blush + cinza, verde esmeralda + cobre. Elas funcionam em qualquer época do ano.  
 
-Em 2024, as tendências apontam para cores terrosas combinadas com tons pastel. Imagine um verde oliva com rosa pálido e amarelo mostarda. Essa mistura traz modernidade sem perder elegância.  
+Entre as tendências, vale olhar para cores terrosas combinadas com tons pastel. Imagine um verde oliva com rosa pálido e amarelo mostarda. Essa mistura traz modernidade sem perder elegância.  
 
 Outra tendência forte são os contrastes ousados, como preto + vermelho ou azul royal + laranja. Use com moderação, reservando o contraste para detalhes como velas ou laços.  
 
