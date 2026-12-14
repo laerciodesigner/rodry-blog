@@ -10,7 +10,7 @@ cover_alt: Barra de musculação no chão de uma academia, vista de cima
 cover_credit: Victor Freitas · Unsplash
 cover_source: https://unsplash.com/photos/hOuJYX2K5DA
 ---
-<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Victor Freitas; Clay Banks; Maureen Sgro -->
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Victor Freitas; JJ Rocha (wNZk9m0nnN0); Andrea Stuart (zBYG9kzN-8s) -->
 
 Branding para personal trainer é construir uma marca que faz o aluno confiar em você antes da primeira aula. O logo ajuda, mas o que pesa mesmo é a coerência: o seu perfil, as suas fotos, a sua forma de falar e o seu atendimento precisam parecer vir da mesma pessoa.
 
@@ -35,7 +35,7 @@ Muita gente me procura pedindo "um logo para personal". É um bom começo, mas �
 
 Se você ainda tem dúvida sobre essa diferença, leia [Logo ou identidade visual? A diferença e qual a sua empresa precisa](/blog/logo-ou-identidade-visual/).
 
-![Caderno aberto com caneta e lápis sobre uma mesa de madeira](https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1440&h=900&q=78)
+![Mesa de café com caderno preto, caneta e xícara de café com arte no leite](https://images.unsplash.com/photo-1742577968404-62a6dcb33593?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## O que definir antes de pensar no visual?
 
@@ -51,7 +51,7 @@ Acolhimento, disciplina, energia, técnica? Escolha uma ou duas. Essa sensação
 
 Pode ser o método, a formação, o tipo de acompanhamento ou o cuidado com cada aluno. Se você não consegue dizer isso em uma frase, o público também não vai conseguir.
 
-![Paleta de tintas coloridas organizadas em fileiras](https://images.unsplash.com/photo-1561559679-ee3af236f671?auto=format&fit=crop&w=1440&h=900&q=78)
+![Tapete de yoga com toalha lilás e dois halteres azuis](https://images.unsplash.com/photo-1746796751590-a8c0f15d4900?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## O que a marca de um personal precisa ter?
 

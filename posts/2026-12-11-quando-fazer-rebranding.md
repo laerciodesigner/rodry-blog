@@ -10,7 +10,7 @@ cover_alt: Catálogo de cores aberto ao lado de um tablet com esboços de paleta
 cover_credit: Balázs Kétyi · Unsplash
 cover_source: https://unsplash.com/photos/LPWl2pEVGKc
 ---
-<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Balázs Kétyi; Maureen Sgro; Clay Banks -->
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Balázs Kétyi; Lau Clrd (srrvlsaB2P4); Kelly Sikkema (gRZynBXSdz4) -->
 
 Você deve fazer rebranding quando **o seu negócio mudou e a sua marca não acompanhou**. Se o público, o serviço ou o nível do que você entrega já são outros, e a marca ainda fala da empresa de alguns anos atrás, ela está te atrapalhando.
 
@@ -36,7 +36,7 @@ Se você ainda tem dúvida sobre a diferença entre as partes, leia [logo ou ide
 
 Um teste rápido: desde que a marca foi criada, a empresa mudou de público, de serviço ou de preço? Se sim para qualquer um, vale olhar com atenção.
 
-![Paleta de tintas coloridas organizadas em fileiras](https://images.unsplash.com/photo-1561559679-ee3af236f671?auto=format&fit=crop&w=1440&h=900&q=78)
+![Mesa de trabalho à noite com notebook, luminária, jarra térmica e caderno](https://images.unsplash.com/photo-1768219565623-501f93ae384b?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Quando basta um ajuste e não um rebranding?
 
@@ -48,7 +48,7 @@ Se o problema é de **execução**, e não de **estratégia**, um ajuste resolve
 
 Nesses casos, organizar a identidade e criar regras de uso costuma ser suficiente. Já quando o posicionamento mudou, o ajuste vira remendo.
 
-![Caderno aberto com caneta e lápis sobre uma mesa de madeira](https://images.unsplash.com/photo-1761322572550-967ea8c0bfd9?auto=format&fit=crop&w=1440&h=900&q=78)
+![Caderno de pontos aberto com canetas, xícara de café e uma suculenta sobre mesa de madeira](https://images.unsplash.com/photo-1743385779331-15e7e53c2253?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Como fazer rebranding sem perder o que já funciona?
 
