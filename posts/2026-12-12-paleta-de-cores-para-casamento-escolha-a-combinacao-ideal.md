@@ -5,7 +5,13 @@ slug: paleta-de-cores-para-casamento-escolha-a-combinacao-ideal
 date: 2026-12-12
 tags: casamento, cores, decoração
 faq: Como escolher a cor principal? | Defina a cor que representa o clima que você quer, como romance ou modernidade. || Quantas cores usar na paleta? | Três a cinco tons equilibram variedade e harmonia. || Posso usar cores da temporada? | Sim, tendências dão frescor, mas ajuste ao seu estilo. || A paleta deve aparecer em tudo? | Priorize convites, flores e trajes; detalhes menores podem seguir variações.
+cover: https://images.unsplash.com/photo-1785672951683-dba4e3867b8a?auto=format&fit=crop&w=1440&h=900&q=78
+cover_alt: Arranjo de rosas em tons de pêssego sobre mesa em tenda de casamento
+cover_credit: Adi Albulescu · Unsplash
+cover_source: https://unsplash.com/photos/floral-centerpiece-on-a-table-in-a-white-event-tent-qGHAn-qOr5Q
 ---
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Adi Albulescu (qGHAn-qOr5Q); corpo Natalie Kinnear (MYIod48sQCw) -->
+
 Montar a paleta de cores para casamento começa com a definição do clima que você quer criar. Pense na sensação que o evento deve transmitir e escolha uma cor que a represente.  
 
 Depois, combine essa cor principal com tons neutros e um ou dois acentos. Essa estratégia garante coerência visual e facilita a aplicação nos diferentes itens do casamento.  
@@ -57,6 +63,8 @@ Use a cor principal nos buquês e nos laços das cadeiras, mantendo o restante n
 Em casamentos na praia, azul turquesa, areia e coral são escolhas naturais. Na montanha, cinza pedra, verde pinho e vinho criam contraste com a paisagem.  
 
 Adapte a paleta ao material dos itens: papel kraft para praia, veludo para montanha. Assim, a identidade visual se mantém consistente.  
+
+![Buquê de lisianthus rosa e branco amarrado com fita rosa sobre fundo claro](https://images.unsplash.com/photo-1689085055401-2e6a7268d6ca?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Como aplicar a paleta nos itens do casamento  
 

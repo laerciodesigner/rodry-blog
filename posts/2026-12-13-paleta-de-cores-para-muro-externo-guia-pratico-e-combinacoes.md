@@ -5,7 +5,13 @@ slug: paleta-de-cores-para-muro-externo-guia-pratico-e-combinacoes
 date: 2026-12-13
 tags: paleta de cores, muro externo, design de fachada
 faq: Como escolher a cor base do muro? | A cor base deve refletir a identidade do imóvel e combinar com o entorno, geralmente tons neutros são seguros. || Quais cores evitam superaquecimento? | Tons claros refletem mais luz solar, reduzindo a absorção de calor. || A paleta muda com a estação? | Sim, a luz natural varia ao longo do ano, então teste a cor em diferentes horários. || Preciso contratar um designer? | Não é obrigatório, mas um profissional garante coerência visual e aplicação correta.
+cover: https://images.unsplash.com/photo-1597178817015-5fb22a263382?auto=format&fit=crop&w=1440&h=900&q=78
+cover_alt: Parede pintada em dois tons, amarelo-claro e lilás
+cover_credit: Nick Fewings · Unsplash
+cover_source: https://unsplash.com/photos/purple-and-white-painted-wall-SsV7tQlTuJ4
 ---
+<!-- Imagens (Unsplash, licença Unsplash, uso comercial sem atribuição obrigatória): capa Nick Fewings (SsV7tQlTuJ4); corpo Gilley Aguilar (zESVuCnEh3U) -->
+
 A escolha da paleta de cores para o muro externo define a primeira impressão do seu imóvel. Uma combinação bem pensada valoriza a fachada, protege o material e cria harmonia com o ambiente ao redor.  
 
 Para montar a paleta, considere a cor base, os tons de destaque e a relação com o paisagismo. Teste amostras na própria parede, observando a luz em diferentes momentos do dia.  
@@ -25,6 +31,8 @@ A base costuma ser um tom neutro ou terroso. Cinza, bege e branco quebrado são 
 Escolha a base observando o entorno imediato: calçadas, vizinhos, vegetação e materiais de construção. Uma base que dialoga com esses elementos cria continuidade visual.  
 
 Teste a cor em uma faixa de 30 cm na altura do olho. Avalie a cor ao amanhecer, ao meio‑dia e ao entardecer. Se o tom mudar drasticamente, ajuste a tonalidade antes de comprar a quantidade total.  
+
+![Fachadas de casas pintadas em vermelho, azul e branco sob céu claro](https://images.unsplash.com/photo-1718579019220-98697dc2fd72?auto=format&fit=crop&w=1440&h=900&q=78)
 
 ## Combinações de cores seguras para diferentes estilos  
 
